@@ -1,5 +1,7 @@
 # Run 10 — the second GPU kernel (`src/gpu2`), 2026-12-24
 
+Working notes. The logs `check_n8.log` and `check_n9.log` named below are not part of this folder. They were replaced by the complete checks `out/gpu/verify_n8.log` and `out/gpu/verify_n9_complete.log`.
+
 Same problem, same strips (Lemma 10), same stage A and same pair rectangles as `notes/gpu_proof.md`; only the separation sweep is gone.
 Stage B is new. It never shrinks a box. It answers "no solution", or it names a variable to halve and says which halves are still open.
 About 15 times fewer boxes than `src/gpu` (n = 9: 2.5e9 against 3.66e10).

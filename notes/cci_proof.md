@@ -9,13 +9,13 @@ Lemmas 1 to 7: `problem.md`. Lemmas 8, 10, 3': `notes/gpu_proof.md`. Lemmas 11, 
 
 ## The search
 
-1. **Start boxes.** One for every non-decreasing sequence of strips (Lemma 10), 5 strips, R between the bounds of Lemma 2. `check.py` checks the constants in fractions; `out/review/cci/roots.py` compared the start boxes for n = 3 to 10 with the list of all sequences.
+1. **Start boxes.** One for every non-decreasing sequence of strips (Lemma 10), 5 strips, R between the bounds of Lemma 2. `check_ledger.py` checks the constants in fractions; `out/review/cci/roots.py` compared the start boxes for n = 3 to 10 with the list of all sequences.
 2. **First stage** (`contract`). |x_i| <= R, order in the strips, reflection rule, centre of mass 0, distance at least sqrt(M), x_i = sum of the ranges of the forces (Lemma 3').
 3. **Test** (`evaluate`). Lemma 12 for one choice of (lambda, beta). The maximum over K_p lies on its boundary (Lemma 11): edges by Lemma 16, arcs of the circle exactly. S > 0 discards the box.
 4. **Optimiser** (`factor`, `update`, `score`). Only chooses (lambda, beta) and the side to halve. Lemma 12 holds for all numbers, so nothing has to be proved here. These functions do not write to boxes, rectangles, nodes or remainders.
 5. **Cuts and halving.** A test that fails still cuts the box (`tighten`, Lemma 17). Then one side is divided at 0.49 (`choose`), and both closed parts are kept.
-6. **End** (`Fin`). Boxes with all sides below 0.03 go to double precision: Newton steps with a remainder of second order in slanted boxes (Lemma 18), until the box is empty or lies in a cube of radius 1e-7 that holds exactly one zero (Lemma 7). Anything else is written down as UNDECIDED, and `check.py` rejects the ledger.
-7. **Pieces and ledger.** The search down to a fixed depth gives the list of pieces, always the same one. The ledger has one line per piece: number, CRC of its box, counts, solutions as exact doubles. `check.py` makes the list again and demands every piece exactly once. The tree of a piece does not depend on threads or order, so it can be computed again and must give the same line.
+6. **End** (`Fin`). Boxes with all sides below 0.03 go to double precision: Newton steps with a remainder of second order in slanted boxes (Lemma 18), until the box is empty or lies in a cube of radius 1e-7 that holds exactly one zero (Lemma 7). Anything else is written down as UNDECIDED, and `check_ledger.py` rejects the ledger.
+7. **Pieces and ledger.** The search down to a fixed depth gives the list of pieces, always the same one. The ledger has one line per piece: number, CRC of its box, counts, solutions as exact doubles. `check_ledger.py` makes the list again and demands every piece exactly once. The tree of a piece does not depend on threads or order, so it can be computed again and must give the same line.
 
 **[N]** An alive box can have a pair rectangle that is empty (y0 > y1). Then it holds no solution, and any answer for it is right. Its numbers can become infinite or NaN. That does not touch the other seven boxes, because every operation works box by box. The only choices made for all eight boxes together, `near` or `far` and the number of nodes per edge, are right for each of them: `far` is taken only if the pair rectangle lies outside r^2 = 1.001 M in all eight boxes, and the remainder is computed for the number of nodes that is used.
 
@@ -100,4 +100,4 @@ Measured (`out/review/cci/Round.java`, n = 5 to 10, 3.7 million boxes, 553 milli
 
 ## What has to be trusted
 
-This text, the Java machine, and its vector instructions. Tests of the last: complete search for n = 5, 33 pieces for n = 6 and 133 pieces for n = 10 without vector instructions (every lane computed one by one), and 332 pieces for n = 10 with array checks: always the same lines. `check.py` accepts only ledgers made with the settings for which all this was tested.
+This text, the Java machine, and its vector instructions. Tests of the last: complete search for n = 5, 33 pieces for n = 6 and 133 pieces for n = 10 without vector instructions (every lane computed one by one), and 332 pieces for n = 10 with array checks: always the same lines. The ledgers in `out/independent/ledgers/` were made with the settings for which all this was tested. `check_ledger.py` uses the settings in the first line of a ledger, whatever they are.
