@@ -1,0 +1,9 @@
+Picked up JAVA_TOOL_OPTIONS: -Xmx10g
+Picked up JAVA_TOOL_OPTIONS: -Xmx10g
+  ROOTS 6435
+  root boxes: 6435, 8 strips, 1.386721 <= R <= 2.680263, r^2 > 0.156518, all proved
+  CELLS 326324 top nodes 399995 handover 0
+  REFINE 326324 cells -> 2728568, 8.5s
+  36,637,531,542 boxes in 326,324 cells; the second run, with 2,728,568 cells, agrees in every one of them
+FAIL: FC hands crashed: Picked up JAVA_TOOL_OPTIONS: -Xmx10g
+

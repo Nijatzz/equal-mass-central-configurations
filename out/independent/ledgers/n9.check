@@ -1,0 +1,47 @@
+n = 9: 43560 pieces, all done; 500,597,729 boxes, discarded by the first stage 45,736,954, by the test 204,506,863; 12,483 small boxes, 54 solution cubes
+20 pieces computed again in 9 s, same results
+54 different cubes, 42 shapes, 39 of them with a mirror axis
+    sum 1/r = 19.4684389980  R = 1.7413184175  index 0  rotations 1  mirror axis
+    sum 1/r = 19.4684836516  R = 1.7358707051  index 1  rotations 1  mirror axis
+    sum 1/r = 19.4976776574  R = 1.5611565287  index 0  rotations 8  mirror axis
+    sum 1/r = 19.5026361713  R = 1.7423082330  index 1  rotations 1  mirror axis
+    sum 1/r = 19.5549583370  R = 1.7478915845  index 1  rotations 1  mirror axis
+    sum 1/r = 19.5552906860  R = 1.7487758041  index 2  rotations 1  mirror axis
+    sum 1/r = 19.5553765936  R = 1.7279792495  index 2  rotations 3  mirror axis
+    sum 1/r = 19.5822558082  R = 1.8306177678  index 2  rotations 1  mirror axis
+    sum 1/r = 19.5822795512  R = 1.8231982294  index 3  rotations 3  mirror axis
+    sum 1/r = 19.5970753872  R = 1.8133902996  index 2  rotations 1  mirror axis
+    sum 1/r = 19.6809691431  R = 1.9130417659  index 2  rotations 1  mirror axis
+    sum 1/r = 19.6923678237  R = 1.8410557703  index 2  rotations 1  mirror axis
+    sum 1/r = 19.7003190577  R = 1.8361604984  index 3  rotations 1  mirror axis
+    sum 1/r = 19.7773916947  R = 1.9741367940  index 3  rotations 2  mirror axis
+    sum 1/r = 19.8022889789  R = 1.8818525788  index 3  rotations 1  mirror axis
+    sum 1/r = 19.8579898145  R = 1.9588085009  index 3  rotations 1  mirror axis
+    sum 1/r = 19.8876698824  R = 1.9161220354  index 3  rotations 1  mirror axis
+    sum 1/r = 19.8929156798  R = 1.9216167826  index 3  rotations 1  mirror axis
+    sum 1/r = 19.8936582199  R = 1.9619246435  index 3  rotations 1  mirror axis
+    sum 1/r = 19.9367249851  R = 1.8879554139  index 3  rotations 3  mirror axis
+    sum 1/r = 19.9384600492  R = 1.9131084712  index 4  rotations 1  mirror axis
+    sum 1/r = 19.9460634525  R = 1.8943881502  index 3  rotations 1  mirror axis
+    sum 1/r = 19.9460750029  R = 1.8933675967  index 4  rotations 1  mirror axis
+    sum 1/r = 19.9474210468  R = 1.9094524806  index 4  rotations 1  mirror axis
+    sum 1/r = 20.0488102038  R = 1.4925299254  index 4  rotations 9  mirror axis
+    sum 1/r = 20.0532822986  R = 2.0291371053  index 4  rotations 1  mirror axis
+    sum 1/r = 20.1352614692  R = 2.0633295665  index 3  rotations 1  NO mirror axis
+    sum 1/r = 20.1412402100  R = 2.0621677143  index 4  rotations 1  mirror axis
+    sum 1/r = 20.1770248167  R = 2.0430971000  index 4  rotations 1  mirror axis
+    sum 1/r = 20.2196061769  R = 2.0888427938  index 4  rotations 1  NO mirror axis
+    sum 1/r = 20.4236891240  R = 2.0070100364  index 4  rotations 4  mirror axis
+    sum 1/r = 20.4304998102  R = 2.0597830136  index 5  rotations 1  mirror axis
+    sum 1/r = 20.4866850676  R = 2.1767483332  index 4  rotations 1  mirror axis
+    sum 1/r = 20.7501691984  R = 2.2095434126  index 4  rotations 1  mirror axis
+    sum 1/r = 20.8231809135  R = 2.1872233170  index 5  rotations 1  mirror axis
+    sum 1/r = 20.9309220146  R = 2.2299826579  index 5  rotations 1  NO mirror axis
+    sum 1/r = 21.5562257024  R = 2.3543193492  index 5  rotations 2  mirror axis
+    sum 1/r = 21.7295063201  R = 2.3692456036  index 5  rotations 1  mirror axis
+    sum 1/r = 21.7376874763  R = 2.2470612640  index 6  rotations 3  mirror axis
+    sum 1/r = 22.0675544200  R = 2.3756144157  index 6  rotations 1  mirror axis
+    sum 1/r = 23.1826398996  R = 2.5258090566  index 6  rotations 1  mirror axis
+    sum 1/r = 25.2027055065  R = 2.6802579179  index 7  rotations 2  mirror axis
+signed count of critical points -5040, topology demands -5040: fits
+LEDGER OK

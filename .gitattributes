@@ -1,0 +1,2 @@
+# the programs compare files byte by byte: no conversion of line endings
+* -text

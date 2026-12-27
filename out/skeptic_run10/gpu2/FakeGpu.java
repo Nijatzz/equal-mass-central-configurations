@@ -1,0 +1,10 @@
+import java.math.*; import java.nio.file.*; import java.util.*;
+/** Skeptic: plays the part of gpu.py on the CPU (no GPU used): counts, hash sums and handover boxes of every cell. With a shape number, every handover box that holds this shape is
+ *  answered "empty" instead - a fault that both runs share.  FakeGpu cells prefix solutions shape(-1 = no fault) [w: every box narrower than w that holds the shape is called empty, not only handover boxes] */
+public final class FakeGpu {
+  public static void main(String[] a) throws Exception {
+    List<float[]> cs = FC.read(a[0]), hand = new ArrayList<>(); List<String> names = new ArrayList<>(), out = new ArrayList<>(); List<BigDecimal[][]> W = BoxAttack.read(a[2], names); List<BoxAttack.Lab> L = new ArrayList<>(); for (int k = 0; k < W.size(); k++) if (names.get(k).startsWith("shape "+a[3]+" ")) BoxAttack.forms(W.get(k), names.get(k), L);
+    double wide = a.length > 4 ? Double.parseDouble(a[4]) : 0; FC f = new FC(); long tot = 0, lost = 0, cells = 0; for (float[] c : cs) { long m = 0, h = 0, k = 0, l0 = lost; ArrayDeque<float[]> st = new ArrayDeque<>(); st.push(c); while (!st.isEmpty()) { f.load(st.pop()); m++; int r = f.node(); if (r == 2 || r == 1 && wide > 0) { float[] b = f.save(); if (r == 1) { float w = 0; for (int v = 0; v < FC.NC; v++) w = Math.max(w, b[FC.NC+v]-b[v]); if (w >= wide) { h += f.hash(r); for (float[] q : f.kids()) st.push(q); continue; } } for (BoxAttack.Lab l : L) { boolean in = true; for (int v = 0; v < FC.NC; v++) if (b[v] > l.t[v]+1e-5 || b[FC.NC+v] < l.t[v]-1e-5) in = false; if (in) { r = 0; lost++; break; } } } h += f.hash(r); if (r == 1) for (float[] q : f.kids()) st.push(q); else if (r == 2) { k++; hand.add(f.save()); } } out.add(m+" "+Long.toUnsignedString(h)+" "+k); tot += m; if (lost > l0) cells++; }
+    Files.write(Path.of(a[1]+".counts"), out); FC.write(a[1]+".0.hand", hand); System.out.println("FAKE "+a[1]+": cells "+cs.size()+", nodes "+tot+", handover "+hand.size()+", handover boxes lost on purpose "+lost+" in "+cells+" cells");
+  }
+}

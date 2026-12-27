@@ -1,0 +1,19 @@
+n = 7: 2281 pieces, all done; 1,540,101 boxes, discarded by the first stage 118,380, by the test 649,007; 272 small boxes, 15 solution cubes
+20 pieces computed again in 5 s, same results
+15 different cubes, 14 shapes, 14 of them with a mirror axis
+    sum 1/r = 11.9969539992  R = 1.4140340637  index 0  rotations 6  mirror axis
+    sum 1/r = 12.1457008463  R = 1.5625391865  index 1  rotations 1  mirror axis
+    sum 1/r = 12.1708223746  R = 1.6022628498  index 1  rotations 1  mirror axis
+    sum 1/r = 12.1777380378  R = 1.5871985027  index 2  rotations 1  mirror axis
+    sum 1/r = 12.1979353321  R = 1.6511912583  index 2  rotations 1  mirror axis
+    sum 1/r = 12.2137527453  R = 1.3209170378  index 2  rotations 7  mirror axis
+    sum 1/r = 12.3304904037  R = 1.7108998807  index 2  rotations 1  mirror axis
+    sum 1/r = 12.5136673175  R = 1.7844285000  index 3  rotations 1  mirror axis
+    sum 1/r = 12.7093217822  R = 1.8689703681  index 3  rotations 2  mirror axis
+    sum 1/r = 12.8179668922  R = 1.8957553187  index 3  rotations 1  mirror axis
+    sum 1/r = 13.1875703523  R = 1.9069956289  index 4  rotations 1  mirror axis
+    sum 1/r = 13.1878489678  R = 1.8773889733  index 5  rotations 3  mirror axis
+    sum 1/r = 13.7069571021  R = 2.0756553715  index 4  rotations 1  mirror axis
+    sum 1/r = 15.1023865941  R = 2.2545436016  index 5  rotations 2  mirror axis
+signed count of critical points -120, topology demands -120: fits
+LEDGER OK

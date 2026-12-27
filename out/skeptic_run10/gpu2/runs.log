@@ -1,0 +1,18 @@
+# Result lines of the runs behind report.md (copied from the console; the pair attack and the planted pair defects are in pair_attack.log and mutants.log)
+CURVEATTACK cases=12161253 climbs=9744 VIOLATIONS=0 20s ; largest (sup-node value)/(bound-node value) by piece width/r >= class: 0.0: 0.98934 0.1: 0.97839 0.3: 0.90323 0.6: 0.77791 1.0: 0.73213 1.6: 0.53150 2.5: 0.28502
+CURVEATTACK on planted defects (4 s each): curvature 1% too small: 0 violations, 0.99892 | smaller end for v: 0, 0.99352 | zero crossing not seen: 195276 | piece before the second interval: 54688
+DESCEND n=5 strips=8 normal forms=70 nodes=6478 reach a handover box=146 FAILURES=0 largest slack/mr=-1.178
+DESCEND n=6 strips=8 normal forms=70 nodes=13850 reach a handover box=204 FAILURES=0 largest slack/mr=-1.506
+DESCEND n=7 strips=8 normal forms=108 nodes=58002 reach a handover box=640 FAILURES=0 largest slack/mr=-1.073
+DESCEND n=8 strips=8 normal forms=302 nodes=144226 reach a handover box=1310 FAILURES=0 largest slack/mr=-1.948
+DESCEND n=9 strips=8 normal forms=543 nodes=701559 reach a handover box=5337 FAILURES=0 largest slack/mr=-1.203
+DESCEND n=10 strips=8 normal forms=346 nodes=729969 reach a handover box=5172 FAILURES=0 largest slack/mr=-1.757 89.4s
+DESCEND n=8 strips=5 normal forms=100 nodes=173743 FAILURES=0 ; strips=12 normal forms=302 nodes=107002 FAILURES=0
+ATTACK n=5 boxes=395704 FAILURES=0 slack/mr=0.0060 | n=6 307266, 0, 0.0045 | n=7 288275, 0, 0.0041 | n=8 133802, 0, 0.0060 | n=9 42418+193533, 0, 0.0013 | n=10 29126+328797, 0, 0.0020
+ATTACK solution exactly on the middle plane: 179+204+209+142+40+28+262+192 = 1256
+HOOKATTACK n=6 boxes=510720 halves with the solution=61767 VIOLATIONS=0 largest slack/mr=-0.0112, half slack/(2mr)=-0.0695 ; n=10 boxes=154800 halves=32602 VIOLATIONS=0 -0.0423, -0.1072
+TREECHECK n=10 nodes=204057 NOT CONFIRMED=0 | discarded: stage A 23551, multiplier test 16697, both halves 1840; halves 19419 | stage A repeated on 83676 nodes | largest (kernel slack - exact slack)/mr -1.325, smallest exact slack/mr of a discarded box 2.464, of a half 4.698 | largest m/exact bound - 1 = 0.00e+00
+TREECHECK n=9 nodes=31476 NOT CONFIRMED=0 | 4642, 3411, 309; halves 3176 | -1.089, 2.212, 4.108 | 0.00e+00 ; n=8 nodes=6544 NOT CONFIRMED=0 | 1019, 834, 62; halves 730 | -1.122, 2.735, 3.488 | 0.00e+00
+PLANTED IN node() (n=6; awkward boxes / arbitrary multipliers / descent): gradient sign 3069/10788/16 | beta.pi left out 14894/15502/210 | max for min 3172/978/164 | partner ends exchanged 5245/1163/70 | halves exchanged 2596/1253/348 | m 2% too large 27363/54172/212 | radii 0.1% too small 0/0/0, TREECHECK 0 | tidal 1/4 0/0/0, TREECHECK 3 not confirmed, m 7.3% too large | reflection rule 12833/6269/76 | strip mask 27480/12300/228
+MICRO rs: 1.4677 u on all of [1,4), 1.4667 u on 2e7 others | prep, middle, dlo, dhi, gap: 8000000 inputs each, 0 wrong | icbrt(k) k^(1/3) <= 0.999500 | n=10: 1/P = 0.132325407, RMIN2 = 0.132325172
+CHECK_GPU n=6, no fault, all cells recounted: GPU SEARCH OK: 9 | only the solution's own handover box lost in both runs: HANDS mismatches=1 DIFFERENT -> FAIL | every box narrower than 0.3 around the shape lost in both runs: HANDS cells=38 mismatches=0 boxes=184 identical; RECOUNT cells=242 of 3968 mismatches=0 -> FAIL only because fewer than 1000 cells were tried

@@ -1,0 +1,14 @@
+curvature constant 1% too small                      1950231 cases, violations        0, worst margin 0.3285
+curvature: smaller end for v                         1199058 cases, violations        0, worst margin 0.9279
+curvature: farther end for 1/r^4                     1618749 cases, violations      931, worst margin -5756.8966
+zero crossing not seen                               1678124 cases, violations        0, worst margin 0.9279
+crossing 3e-5 too far out                            1679947 cases, violations    40243, worst margin -1.0000000150474664e+54
+second interval forgotten                            1394574 cases, violations    35129, worst margin -207915.4217
+piece before the second interval counted wrong       1672414 cases, violations        0, worst margin 0.9279
+no circle                                            1559810 cases, violations   274058, worst margin -65498.3743
+circle: only the rectangle corner nearest 0          1516072 cases, violations   280743, worst margin -64771.6667
+circle skipped too early                             1798665 cases, violations       28, worst margin -0.1098
+no rounding allowance on edges                       1511118 cases, violations   335225, worst margin -0.074
+no rounding allowance on the circle                  1760440 cases, violations   271289, worst margin -0.0334
+no allowance for the constant                        1499818 cases, violations    48434, worst margin -0.0142
+sign of the constant                                 1346706 cases, violations   997746, worst margin -131070.9512

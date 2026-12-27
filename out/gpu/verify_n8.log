@@ -1,0 +1,50 @@
+  ROOTS 3432
+  root boxes: 3432, 8 strips, 1.322874 <= R <= 2.475825, r^2 > 0.184402, all proved
+  CELLS 52117 top nodes 77544 handover 0
+  REFINE 52117 cells -> 243140, 10.5s
+  145,522,529 boxes in 52,117 cells; the second run, with 243,140 cells, agrees in every one of them
+  HANDS cells=232 nodes=1436239 mismatches=0 boxes=1149 identical 28.8s
+  part 1 of 20: 12,157 cells, 7,290,060 boxes computed again, no difference
+  part 2 of 20: 12,157 cells, 7,479,760 boxes computed again, no difference
+  part 3 of 20: 12,157 cells, 7,358,952 boxes computed again, no difference
+  part 4 of 20: 12,157 cells, 7,254,849 boxes computed again, no difference
+  part 5 of 20: 12,157 cells, 7,593,957 boxes computed again, no difference
+  part 6 of 20: 12,157 cells, 7,319,276 boxes computed again, no difference
+  part 7 of 20: 12,157 cells, 7,117,038 boxes computed again, no difference
+  part 8 of 20: 12,157 cells, 7,248,868 boxes computed again, no difference
+  part 9 of 20: 12,157 cells, 7,037,238 boxes computed again, no difference
+  part 10 of 20: 12,157 cells, 7,236,901 boxes computed again, no difference
+  part 11 of 20: 12,157 cells, 7,174,118 boxes computed again, no difference
+  part 12 of 20: 12,157 cells, 7,265,692 boxes computed again, no difference
+  part 13 of 20: 12,157 cells, 7,083,038 boxes computed again, no difference
+  part 14 of 20: 12,157 cells, 7,530,209 boxes computed again, no difference
+  part 15 of 20: 12,157 cells, 7,236,186 boxes computed again, no difference
+  part 16 of 20: 12,157 cells, 7,257,246 boxes computed again, no difference
+  part 17 of 20: 12,157 cells, 7,316,999 boxes computed again, no difference
+  part 18 of 20: 12,157 cells, 7,228,542 boxes computed again, no difference
+  part 19 of 20: 12,157 cells, 7,115,957 boxes computed again, no difference
+  part 20 of 20: 12,157 cells, 7,107,866 boxes computed again, no difference
+  HANDOVER boxes=1149 nodes in double precision=1215 cubes=229 0.4s
+  all 145,252,752 boxes of the 243,140 cells were computed again
+    sum 1/r = 15.5307257358  R = 1.4895217706  mirror axis
+    sum 1/r = 15.6089177419  R = 1.6362331848  mirror axis
+    sum 1/r = 15.6182225115  R = 1.6968604595  mirror axis
+    sum 1/r = 15.7340232971  R = 1.6939222910  mirror axis
+    sum 1/r = 15.7403740747  R = 1.7175945341  mirror axis
+    sum 1/r = 15.7409379788  R = 1.7114036689  mirror axis
+    sum 1/r = 15.8631740981  R = 1.8317797082  NO mirror axis
+    sum 1/r = 15.8633019783  R = 1.8256602705  mirror axis
+    sum 1/r = 15.9001000464  R = 1.8070715234  mirror axis
+    sum 1/r = 15.9110210322  R = 1.4102757280  mirror axis
+    sum 1/r = 15.9640655749  R = 1.8761888402  mirror axis
+    sum 1/r = 16.0549220412  R = 1.9269552109  mirror axis
+    sum 1/r = 16.1746661433  R = 1.8374742941  mirror axis
+    sum 1/r = 16.2582053306  R = 1.9709906677  mirror axis
+    sum 1/r = 16.4425216890  R = 1.9990767203  NO mirror axis
+    sum 1/r = 16.8384859382  R = 2.1234578478  mirror axis
+    sum 1/r = 16.9824687091  R = 2.1428203835  mirror axis
+    sum 1/r = 17.3208378532  R = 2.1537162474  mirror axis
+    sum 1/r = 18.1495906860  R = 2.3102663897  mirror axis
+    sum 1/r = 19.8567526299  R = 2.4758202768  mirror axis
+PASS: exactly 20 planar central configurations of 8 equal masses, 18 of them with a mirror axis
+exit 0, 2026-12-24 15:26:42

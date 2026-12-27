@@ -1,0 +1,16 @@
+CELLS 277629 top nodes 451023 handover 0
+[    42s] chunk 1/8: nodes 294075541, stage B 260883738, handover 420, peak stack 1767105, 41.8s = 7.03e+06 nodes/s
+  [    60s] chunk 2/8: nodes 1.286e+08, stage B 1.125e+08, stack 668920, handover 524; 7.16e+06 nodes/s
+[    85s] chunk 2/8: nodes 295513222, stage B 262253315, handover 1177, peak stack 1836339, 42.8s = 6.91e+06 nodes/s
+  [   120s] chunk 3/8: nodes 2.865e+08, stage B 2.485e+08, stack 542795, handover 1889; 8.18e+06 nodes/s
+[   126s] chunk 3/8: nodes 333450536, stage B 290237841, handover 2273, peak stack 1579647, 41.1s = 8.11e+06 nodes/s
+[   164s] chunk 4/8: nodes 270853450, stage B 239360101, handover 300, peak stack 1790566, 37.8s = 7.16e+06 nodes/s
+  [   180s] chunk 5/8: nodes 1.187e+08, stage B 1.044e+08, stack 666704, handover 0; 7.57e+06 nodes/s
+[   204s] chunk 5/8: nodes 294162954, stage B 262145700, handover 393, peak stack 1660049, 39.7s = 7.42e+06 nodes/s
+  [   240s] chunk 6/8: nodes 2.736e+08, stage B 2.437e+08, stack 350525, handover 421; 7.63e+06 nodes/s
+[   243s] chunk 6/8: nodes 299374412, stage B 266354377, handover 682, peak stack 1632206, 39.1s = 7.65e+06 nodes/s
+[   284s] chunk 7/8: nodes 318150516, stage B 284199099, handover 2698, peak stack 1576188, 40.6s = 7.84e+06 nodes/s
+  [   300s] chunk 8/8: nodes 1.169e+08, stage B 1.027e+08, stack 715050, handover 714; 7.34e+06 nodes/s
+[   325s] chunk 8/8: nodes 284143520, stage B 251510379, handover 990, peak stack 1681238, 40.6s = 7.01e+06 nodes/s
+DONE n=9 cells=277629 nodes=2389724151 handover=8933 largest cell=35886239 327s
+exit 0 00:58

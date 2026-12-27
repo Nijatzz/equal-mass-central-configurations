@@ -1,0 +1,2 @@
+  root boxes: 3003, 7 strips, 1.386721 <= R <= 2.680263, r^2 > 0.156518, all proved
+n=9, 7 strips: 42 shapes, 39 with a mirror axis; same as the census of 42: True

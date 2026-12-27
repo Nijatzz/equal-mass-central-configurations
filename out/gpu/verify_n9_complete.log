@@ -1,0 +1,77 @@
+e9a984030fb68560 check.py
+0ad33b956546f7b2 core.inc
+32d4daf317b6b7cd shell.java
+caac72fbde94826e CC.java
+started 2026-12-24 14:34:54
+  ROOTS 6435
+  root boxes: 6435, 8 strips, 1.386721 <= R <= 2.680263, r^2 > 0.156518, all proved
+  CELLS 313495 top nodes 499339 handover 0
+  REFINE 313495 cells -> 597500, 17.5s
+  2,490,333,733 boxes in 313,495 cells; the second run, with 597,500 cells, agrees in every one of them
+  HANDS cells=719 nodes=15406306 mismatches=0 boxes=8332 identical 431.3s
+  part 1 of 20: 29,875 cells, 127,616,067 boxes computed again, no difference
+  part 2 of 20: 29,875 cells, 125,492,008 boxes computed again, no difference
+  part 3 of 20: 29,875 cells, 123,221,066 boxes computed again, no difference
+  part 4 of 20: 29,875 cells, 124,829,506 boxes computed again, no difference
+  part 5 of 20: 29,875 cells, 120,395,311 boxes computed again, no difference
+  part 6 of 20: 29,875 cells, 123,880,906 boxes computed again, no difference
+  part 7 of 20: 29,875 cells, 124,646,171 boxes computed again, no difference
+  part 8 of 20: 29,875 cells, 127,293,392 boxes computed again, no difference
+  part 9 of 20: 29,875 cells, 132,967,152 boxes computed again, no difference
+  part 10 of 20: 29,875 cells, 124,200,466 boxes computed again, no difference
+  part 11 of 20: 29,875 cells, 125,425,290 boxes computed again, no difference
+  part 12 of 20: 29,875 cells, 126,129,992 boxes computed again, no difference
+  part 13 of 20: 29,875 cells, 122,086,687 boxes computed again, no difference
+  part 14 of 20: 29,875 cells, 121,355,724 boxes computed again, no difference
+  part 15 of 20: 29,875 cells, 125,746,855 boxes computed again, no difference
+  part 16 of 20: 29,875 cells, 122,245,301 boxes computed again, no difference
+  part 17 of 20: 29,875 cells, 121,535,037 boxes computed again, no difference
+  part 18 of 20: 29,875 cells, 123,083,795 boxes computed again, no difference
+  part 19 of 20: 29,875 cells, 123,458,835 boxes computed again, no difference
+  part 20 of 20: 29,875 cells, 124,371,243 boxes computed again, no difference
+  HANDOVER boxes=8332 nodes in double precision=27044 cubes=996 1.2s
+  all 2,489,980,804 boxes of the 597,500 cells were computed again
+    sum 1/r = 19.4684389980  R = 1.7413184175  mirror axis
+    sum 1/r = 19.4684836516  R = 1.7358707051  mirror axis
+    sum 1/r = 19.4976776574  R = 1.5611565287  mirror axis
+    sum 1/r = 19.5026361713  R = 1.7423082330  mirror axis
+    sum 1/r = 19.5549583370  R = 1.7478915845  mirror axis
+    sum 1/r = 19.5552906860  R = 1.7487758041  mirror axis
+    sum 1/r = 19.5553765936  R = 1.7279792495  mirror axis
+    sum 1/r = 19.5822558082  R = 1.8306177678  mirror axis
+    sum 1/r = 19.5822795512  R = 1.8231982294  mirror axis
+    sum 1/r = 19.5970753872  R = 1.8133902996  mirror axis
+    sum 1/r = 19.6809691431  R = 1.9130417659  mirror axis
+    sum 1/r = 19.6923678237  R = 1.8410557703  mirror axis
+    sum 1/r = 19.7003190577  R = 1.8361604984  mirror axis
+    sum 1/r = 19.7773916947  R = 1.9741367940  mirror axis
+    sum 1/r = 19.8022889789  R = 1.8818525788  mirror axis
+    sum 1/r = 19.8579898145  R = 1.9588085009  mirror axis
+    sum 1/r = 19.8876698824  R = 1.9161220354  mirror axis
+    sum 1/r = 19.8929156798  R = 1.9216167826  mirror axis
+    sum 1/r = 19.8936582199  R = 1.9619246435  mirror axis
+    sum 1/r = 19.9367249851  R = 1.8879554139  mirror axis
+    sum 1/r = 19.9384600492  R = 1.9131084712  mirror axis
+    sum 1/r = 19.9460634525  R = 1.8943881502  mirror axis
+    sum 1/r = 19.9460750029  R = 1.8933675967  mirror axis
+    sum 1/r = 19.9474210468  R = 1.9094524806  mirror axis
+    sum 1/r = 20.0488102038  R = 1.4925299254  mirror axis
+    sum 1/r = 20.0532822986  R = 2.0291371053  mirror axis
+    sum 1/r = 20.1352614692  R = 2.0633295665  NO mirror axis
+    sum 1/r = 20.1412402100  R = 2.0621677143  mirror axis
+    sum 1/r = 20.1770248167  R = 2.0430971000  mirror axis
+    sum 1/r = 20.2196061769  R = 2.0888427938  NO mirror axis
+    sum 1/r = 20.4236891240  R = 2.0070100364  mirror axis
+    sum 1/r = 20.4304998102  R = 2.0597830136  mirror axis
+    sum 1/r = 20.4866850676  R = 2.1767483332  mirror axis
+    sum 1/r = 20.7501691984  R = 2.2095434126  mirror axis
+    sum 1/r = 20.8231809135  R = 2.1872233170  mirror axis
+    sum 1/r = 20.9309220146  R = 2.2299826579  NO mirror axis
+    sum 1/r = 21.5562257024  R = 2.3543193492  mirror axis
+    sum 1/r = 21.7295063201  R = 2.3692456036  mirror axis
+    sum 1/r = 21.7376874763  R = 2.2470612640  mirror axis
+    sum 1/r = 22.0675544200  R = 2.3756144157  mirror axis
+    sum 1/r = 23.1826398996  R = 2.5258090566  mirror axis
+    sum 1/r = 25.2027055065  R = 2.6802579179  mirror axis
+PASS: exactly 42 planar central configurations of 9 equal masses, 39 of them with a mirror axis
+exit 0, 2026-12-25 15:58:42

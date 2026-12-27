@@ -1,0 +1,3 @@
+circle: 34001072 cases
+largest error in units of u: forces (Lemma 7) 6.59, edges 10.74 (without the constant), circle 3.26 (against the exact maximum on the arcs in the rectangle); crossing point too large: false
+test (5) without the pair bounds: largest error 3.40 u M in 5360529 boxes
