@@ -1,0 +1,4 @@
+Two pieces of the search for ten bodies that contain solutions, computed again without vector instructions
+(java -XX:+UnlockExperimentalVMOptions -XX:-EnableVectorSupport, program Plain.java), 28 December 2026:
+piece 114879 without vector instructions: same line, 81485 boxes, 312 s
+piece 136344 without vector instructions: same line, 85257 boxes, 344 s

@@ -1,0 +1,646 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Rmax}{R_{\max}}
+
+\hypersetup{pdftitle={The planar central configurations of nine and ten equal masses}}
+\title{The planar central configurations\\ of nine and ten equal masses}
+\author{Nijat Ahmadov\\ {\small Independent researcher}\\ {\small\texttt{ahmadovniijat@gmail.com}}}
+\date{28 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove with the help of a computer that nine equal point masses in the plane have exactly 42 central configurations and that ten have exactly 67, up to translation, scaling, rotation, reflection and renumbering. Of these, 39 and 55 have a mirror axis. All of them were known from numerical work. What is new is the proof that there are no others. It is an exhaustive search by bisection through a bounded region that contains a copy of every configuration. An inequality with free multipliers discards boxes without solutions, and every solution is isolated in a small cube. We use two programs that were written separately. For nine bodies both of them made the complete search and gave the same list. For ten bodies the proof rests on the second program, which visited about $8.3\cdot10^9$ boxes. The first program gave the same list for ten bodies on a graphics card.
+\end{abstract}
+
+\section{Introduction}
+
+Place $n\ge2$ point masses in the plane and let them attract each other by Newton's law. They form a \emph{central configuration} if the acceleration of every mass points to the centre of mass and is proportional to the distance from the centre of mass, with the same factor for all masses. These are the configurations that can rotate rigidly about their centre of mass under gravity alone. An introduction to the subject is~\cite{Mo15}.
+
+If all masses are equal, every central configuration can be translated and scaled in exactly one way so that
+\begin{equation}\label{eq:cc}
+ x_i=\sum_{j\ne i}\frac{x_i-x_j}{\abs{x_i-x_j}^3}\qquad(i=0,\dots,n-1).
+\end{equation}
+Rotations, reflections and a new numbering of the masses turn solutions into solutions. We count two configurations as the same if they differ only by a translation, a scaling, a rotation, a reflection or the numbering.
+
+Whether the number of planar central configurations is finite for every choice of positive masses is the sixth problem on Smale's list~\cite{Sm98}. This is known for four bodies~\cite{HM06} and for five bodies outside an exceptional set of masses~\cite{AK12}. Several recent preprints announce it for five bodies with arbitrary positive masses~\cite{CT26,LL26,To26}. For equal masses one can ask for more, namely for the complete list.
+
+The complete lists for $n=3,\dots,7$ have 2, 4, 5, 9 and 14 entries, and all these configurations have a mirror axis. For $n=4$ the list is due to Albouy~\cite{A96}. For $n=5$ Lee and Santoprete~\cite{LS09} gave a classification that is partly numerical. Moczurad and Zgliczy\'nski~\cite{MZ19} proved the lists for $n=5,6,7$ with interval arithmetic. The case $n=7$ took them about 2,400 hours of processor time, and they report that $n=8$ was out of reach. In December 2026 Van Outryve~\cite{VO26} posted a preprint with a computer-assisted argument that there are exactly 20 configurations for $n=8$. To our knowledge it has not been refereed. A repetition of that computation on another machine has been reported~\cite{Mo26}.
+
+For $n=9$ Ferrario~\cite{F02} found 42 configurations numerically in 2002, and for $n=10$ his tables contain 64. Doicu, Zhao and Doicu~\cite{DZD22} found the same 42 with another method, and 67 for $n=10$. Both papers point out that this does not prove that the lists are complete. Some of these configurations have no mirror axis, and the existence of such configurations was proved in~\cite{MZ19}. According to~\cite{DZD22}, Moczurad and Zgliczy\'nski also confirmed the existence and local uniqueness of all configurations found there with their own program. Other existence certificates for the 42 and the 67 configurations were proposed in~\cite{ZA26}. We show that nothing is missing.
+
+\begin{theorem}\label{thm:main}
+Up to translation, scaling, rotation, reflection and renumbering there are exactly 42 planar central configurations of nine equal masses and exactly 67 of ten equal masses. Exactly 39 of the 42 and exactly 55 of the 67 have a mirror axis. They are listed in Tables~\ref{tab:list} and~\ref{tab:list10} and drawn in Figures~\ref{fig:shapes} and~\ref{fig:shapes10}.
+\end{theorem}
+
+In particular their number is finite. We do not know of an earlier proof of this for nine or ten equal masses.
+
+The two halves of the theorem are not equally well secured. For nine bodies we have two programs that were written separately, and both made the complete search on an ordinary processor. For ten bodies only the second one did. The first program made the search for ten bodies on a graphics card. It gave the same 67 configurations, but only a small part of this search was repeated on the processor, and we do not use it in the proof. Section~\ref{sec:trust} says more about this.
+
+The proof is an exhaustive computer search. Up to translation, scaling and rotation, the configurations of $n$ bodies form a space of dimension $2n-4$, which is 14 for nine bodies and 16 for ten. The search space has one dimension more, because the scale is fixed by~\eqref{eq:cc} and not in advance. In so many dimensions a search is only possible with tests that discard large boxes. Our main test is an inequality that combines all equations in~\eqref{eq:cc} with free multipliers (Lemma~\ref{lem:test}). For every pair of bodies it needs the maximum of a function of two variables. This function has the shape of a saddle, so its maximum lies on the boundary of a plane region and can be bounded quickly and closely (Lemma~\ref{lem:saddle}). We also use that two bodies cannot be close to each other in the scale of~\eqref{eq:cc} (Corollary~\ref{cor:bounds}). This follows from a comparison with the configuration on a line, an idea that we take from Van Outryve~\cite{VO26}.
+
+Section~\ref{sec:bounds} describes the region to be searched, Section~\ref{sec:discard} the tests of the first program, and Section~\ref{sec:isolate} how solutions are isolated and compared. The search for nine bodies is in Section~\ref{sec:computation}. Section~\ref{sec:second} describes the second program and the search for ten bodies. The lists are in Section~\ref{sec:list}. Section~\ref{sec:checks} reports how we checked the results, and Section~\ref{sec:trust} says what the proofs depend on. The rounding errors of the two programs are treated in Appendices~\ref{app:rounding} and~\ref{app:second}.
+
+\section{Normal form and bounds}\label{sec:bounds}
+
+We write $r_{ij}=\abs{x_i-x_j}$ and $f(d)=d/\abs d^3$ for $d\in\R^2\setminus\{0\}$, and
+\[ F_i(x)=x_i-\sum_{j\ne i}f(x_i-x_j)\qquad(0\le i<n). \]
+A \emph{solution} is a point $x=(x_0,\dots,x_{n-1})$ with distinct $x_i\in\R^2$ and $F_i(x)=0$ for all $i$.
+
+\begin{lemma}\label{lem:iu}
+Every solution satisfies $\sum_ix_i=0$ and $\sum_i\abs{x_i}^2=\sum_{i<j}1/r_{ij}$.
+\end{lemma}
+\begin{proof}
+Since $f$ is odd, the sum of all $F_i(x)$ is $\sum_ix_i$. For the same reason
+\[ \sum_ix_i\cdot\sum_{j\ne i}f(x_i-x_j)=\sum_{i<j}(x_i-x_j)\cdot f(x_i-x_j)=\sum_{i<j}\frac1{r_{ij}}.\qedhere \]
+\end{proof}
+
+\begin{lemma}\label{lem:line}
+Let $z_1>\dots>z_n$ be real numbers with $z_{n+1-i}=-z_i$, let $Z_k=z_1+\dots+z_k$, and suppose that
+\begin{equation}\label{eq:line}
+ Z_k>\sum_{i\le k<j}\frac1{(z_i-z_j)^2}\qquad(1\le k<n).
+\end{equation}
+Let $x$ be a solution and $e$ a unit vector, and let $t_1\ge\dots\ge t_n$ be the numbers $e\cdot x_i$ in decreasing order. Then $t_1+\dots+t_k<Z_k$ for $1\le k<n$.
+\end{lemma}
+\begin{proof}
+Let $S_k=t_1+\dots+t_k$ and $S_0=Z_0=0$. We have $S_n=0$ by Lemma~\ref{lem:iu}, $Z_n=0$ by symmetry, and $Z_k>0$ for $1\le k<n$ by~\eqref{eq:line}. Let $\theta$ be the maximum of $S_k/Z_k$ over $1\le k<n$. If $\theta\le0$, then all $S_k$ are at most 0 and the claim holds. Otherwise let the maximum be attained at $k$. From $S_k=\theta Z_k$ and $S_{k\pm1}\le\theta Z_{k\pm1}$ we get
+\begin{equation}\label{eq:gap}
+ t_k\ge\theta z_k>\theta z_{k+1}\ge t_{k+1}.
+\end{equation}
+Number the bodies in the order of the $t_i$ and add the equations of the first $k$ bodies. The forces between these bodies cancel. The component of the sum along $e$ is
+\[ S_k=\sum_{i\le k<j}\frac{t_i-t_j}{r_{ij}^3}\le B(t),\qquad B(t)=\sum_{i\le k<j}\frac1{(t_i-t_j)^2}, \]
+because $r_{ij}\ge t_i-t_j>0$ for these pairs.
+
+We replace $t$ by $\theta z$ in two steps. By the choice of $\theta$, the partial sums of $(t_1,\dots,t_k)$ are at most those of $(\theta z_1,\dots,\theta z_k)$, with equality for the full sum. For fixed $t_{k+1},\dots,t_n$ the number $B(t)$ is a sum of values of one convex function at $t_1,\dots,t_k$, and by~\eqref{eq:gap} both $t_k$ and $\theta z_k$ are larger than $t_{k+1}$. So Karamata's inequality shows that $B$ does not decrease if $t_1,\dots,t_k$ are replaced by $\theta z_1,\dots,\theta z_k$. Since $S_k=\theta Z_k$ and $S_n=Z_n=0$, the partial sums of $(t_{k+1},\dots,t_n)$ and $(\theta z_{k+1},\dots,\theta z_n)$ can be compared in the same way. Both $t_{k+1}$ and $\theta z_{k+1}$ are smaller than $\theta z_k$, so a second application of Karamata's inequality gives $B(t)\le B(\theta z)=\theta^{-2}B(z)<\theta^{-2}Z_k$. Since $S_k=\theta Z_k$, this means $\theta^3<1$. Hence $S_l\le\theta Z_l<Z_l$ for $1\le l<n$.
+\end{proof}
+
+Van Outryve~\cite[p.~3]{VO26} proves this comparison for $n=8$ with the same choice of $\theta$. By a theorem of Moulton~\cite{Mo10} there is exactly one solution of~\eqref{eq:cc} with the bodies on a given line in a given order. It is therefore symmetric, and it satisfies~\eqref{eq:line} with equality. So one can take for $z$ this solution, stretched by any factor larger than 1. In both programs $z$ is a vector of floating point numbers, stretched by $1+10^{-6}$, and~\eqref{eq:line} is verified for it in exact rational arithmetic.
+
+\begin{corollary}\label{cor:bounds}
+Let $z$ be as in Lemma~\ref{lem:line} and let $P=z_1+\dots+z_{\lfloor n/2\rfloor}$. Every solution satisfies
+\[ \frac{n-1}{2n^{1/3}}\le\max_i\abs{x_i}^2<z_1^2\qquad\text{and}\qquad r_{ij}^2>\frac1P\quad(i\ne j). \]
+\end{corollary}
+\begin{proof}
+The upper bound is the case $k=1$ of Lemma~\ref{lem:line} in the direction of a body that is furthest from 0.
+
+For the distances let $e=(x_i-x_j)/r_{ij}$, and let $A$ be the set of bodies whose component along $e$ is larger than the mean of those of $x_i$ and $x_j$. Then $i\in A$ and $j\notin A$. We add the equations of the bodies in $A$ and take the component along $e$:
+\[ \sum_{a\in A}e\cdot x_a=\sum_{a\in A,\;b\notin A}\frac{e\cdot(x_a-x_b)}{r_{ab}^3}. \]
+All terms on the right are positive, and the one with $a=i$ and $b=j$ is $1/r_{ij}^2$. The left side is the sum of the $\abs A$ largest components, so it is smaller than $Z_{\abs A}$ by Lemma~\ref{lem:line}. Finally $Z_k\le P$ for all $k$, because $z_i>0$ for $i\le n/2$ and $z_i\le0$ for the other $i$.
+
+For the lower bound let $I=\sum_i\abs{x_i}^2$ and $N=n(n-1)/2$. Since $\sum_ix_i=0$, we have $\sum_{i<j}r_{ij}^2=nI$. The function $s\mapsto s^{-1/2}$ is convex, so Lemma~\ref{lem:iu} and Jensen's inequality give $I=\sum_{i<j}(r_{ij}^2)^{-1/2}\ge N(nI/N)^{-1/2}$. This is the same as $I\ge Nn^{-1/3}$, and $\max_i\abs{x_i}^2\ge I/n$.
+\end{proof}
+
+For $n=9$ we get $1.3867<\max_i\abs{x_i}<2.6803$ and $r_{ij}>0.3956$. For $n=10$ we get $1.4452<\max_i\abs{x_i}<2.8709$ and $r_{ij}>0.3637$. The smallest distances that occur in the 42 and in the 67 configurations are $0.5996$ and $0.5642$, in both cases in the collinear one.
+
+\begin{lemma}\label{lem:tidal}
+Let $x$ be a solution and $i\ne j$. For every other body $l$ let $\rho_l$ be the distance of $x_l$ from the segment between $x_i$ and $x_j$. If all $\rho_l$ are positive, then $r_{ij}^{-3}\le\frac12+\sum_{l\ne i,j}\rho_l^{-3}$.
+\end{lemma}
+\begin{proof}
+Let $v=x_i-x_j$. We subtract the equations of the bodies $i$ and $j$:
+\[ v-\frac{2v}{r_{ij}^3}=\sum_{l\ne i,j}\bigl(f(x_i-x_l)-f(x_j-x_l)\bigr)=\sum_{l\ne i,j}\int_0^1Df(x_j-x_l+sv)\,v\,ds. \]
+The matrix $Df(d)$ is symmetric and has the eigenvalues $\abs d^{-3}$ and $-2\abs d^{-3}$. The scalar product with $v$ is therefore $r_{ij}^2-2/r_{ij}\ge-2r_{ij}^2\sum_l\rho_l^{-3}$. Division by $2r_{ij}^2$ gives the claim.
+\end{proof}
+
+The lemma improves the bound for $r_{ij}$ when the other bodies are not near the pair. Let $m$ be a lower bound for all squared distances and suppose that $r_{ij}^2\le q$ for some $q<4m$. The point of the segment that is closest to $x_l$ is either one of its ends or the foot of the perpendicular from $x_l$. In the first case $\rho_l^2\ge m$. In the second case one of the ends is within distance $\sqrt q/2$ of the foot, and Pythagoras' theorem gives $\rho_l^2\ge m-q/4$. Another lower bound for $\rho_l$ is the distance between the box of $x_l$ and the smallest rectangle with sides parallel to the axes that contains the boxes of $x_i$ and $x_j$. With the better of the two bounds Lemma~\ref{lem:tidal} yields a number $\kappa$ with $r_{ij}^{-3}\le\kappa$. So in any case $r_{ij}^2\ge\min(q,\kappa^{-2/3})$.
+
+Now we fix the normal form. Write $x_i=(\xi_i,\eta_i)$. Choose numbers $-\Rmax=b_0<b_1<\dots<b_K=\Rmax$ with $\Rmax\ge z_1$, and call the set of all points with $b_{s-1}\le\xi\le b_s$ the $s$-th strip.
+
+\begin{lemma}\label{lem:normal}
+Every solution can be rotated, reflected and renumbered so that
+\begin{enumerate}
+\item[(a)] $x_0=(R,0)$ with $R=\max_i\abs{x_i}$,
+\item[(b)] the bodies $1,\dots,n-1$ lie in strips with numbers $s_1\le\dots\le s_{n-1}$, and $\eta_i\le\eta_{i+1}$ whenever $s_i=s_{i+1}$,
+\item[(c)] $\eta_k+\eta_{n-1}\ge0$, where $k$ is the smallest index with $s_k=s_{n-1}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Rotate a furthest body to $(R,0)$ and give it the number 0. Assign to every other body a strip that contains it, and number these bodies by strip and, within a strip, by increasing $\eta$. This gives (a) and (b). If (c) fails, reflect the configuration in the first axis. The strips stay the same and the order inside each strip is reversed. After renumbering, $\eta_k+\eta_{n-1}$ has changed its sign.
+\end{proof}
+
+By (b) and (c) we have $\eta_{n-1}\ge0$. It is therefore enough to search one box for every sequence $s_1\le\dots\le s_{n-1}$, namely
+\[\begin{aligned}
+ R&\in[R_{\min},\Rmax],&\qquad \xi_i&\in[b_{s_i-1},b_{s_i}]\quad(1\le i<n),\\
+ \eta_{n-1}&\in[0,\Rmax],& \eta_i&\in[-\Rmax,\Rmax]\quad(1\le i<n-1),
+\end{aligned}\]
+where $R_{\min}>0$ satisfies $R_{\min}^2\le(n-1)/(2n^{1/3})$, as in Corollary~\ref{cor:bounds}. There are $\binom{K+n-2}{n-1}$ such boxes. The first program uses $K=8$ strips of equal width, which makes 6,435 boxes for $n=9$. The second one uses $K=5$, which makes 495 boxes for $n=9$ and 715 for $n=10$.
+
+\section{Discarding boxes}\label{sec:discard}
+
+A box is a product of closed intervals for the coordinates, together with the numbers of the strips. The search takes a box and tries to show that it contains no solution in the normal form of Lemma~\ref{lem:normal}. If this fails, the box is bisected. This section describes the first program. The second one uses the same conditions and the same main test, but differs in the details that are described in Section~\ref{sec:second}.
+
+\subsection{Simple conditions}
+
+First the box is cut down by conditions that hold for every solution in normal form. These are $\sum_ix_i=0$, $\abs{x_i}\le R$, the conditions (b) and (c), and equation~\eqref{eq:cc} itself. For the last one we bound the range of every force $f(x_i-x_j)$ over all differences $x_i-x_j$ that are possible in the box and respect the lower bounds for the distances from Corollary~\ref{cor:bounds} and Lemma~\ref{lem:tidal}. If there is no such difference for some pair, the box contains no solution. Otherwise every coordinate of $x_i$ must lie in the sum of the ranges of the corresponding components of the forces. The next lemma bounds these ranges. By symmetry it is enough to bound the first component from above.
+
+\begin{lemma}\label{lem:range}
+Let $g(\xi,s)=\xi(\xi^2+s)^{-3/2}$. Let $\xi_0\le\xi_1$, $0\le s_0\le s_1$ and $m>0$, and let $d=(\xi,\eta)$ satisfy $\xi_0\le\xi\le\xi_1$, $s_0\le\eta^2\le s_1$ and $\abs d^2\ge m$. Put $q=\sqrt{\max(0,m-s_0)}$. Then $\xi/\abs d^3$ is at most
+\begin{enumerate}
+\item[(i)] $\xi_1m^{-3/2}$, if $0\le\xi_1\le q$,
+\item[(ii)] the maximum of $g(\cdot,s_0)$ on the interval from $\max(0,\xi_0,q)$ to $\xi_1$, if $0\le\xi_1$ and $q<\xi_1$,
+\item[(iii)] $\max(g(\xi_0,s_1),g(\xi_1,s_1))$, if $\xi_1<0$.
+\end{enumerate}
+For $s>0$ the function $g(\cdot,s)$ increases on $[0,\sqrt{s/2}]$ and decreases on $[\sqrt{s/2},\infty)$. For $s=0$ it is equal to $\xi^{-2}$ on $(0,\infty)$ and decreases there.
+\end{lemma}
+\begin{proof}
+The last statement follows from $\partial g/\partial\xi=(s-2\xi^2)(\xi^2+s)^{-5/2}$. Let $\xi\ge0$. Then $\xi/\abs d^3\le\xi m^{-3/2}$, which proves (i). In case (ii) this bound is used for $\xi\le q$. It gives at most $qm^{-3/2}$. If $q>0$, this is the value $g(q,s_0)$, and if $q=0$, it is smaller than $g(\xi_1,s_0)$. For $\xi\ge q$ we use that $g$ decreases in $s$, so that $\xi/\abs d^3\le g(\xi,s_0)$. For $\xi<0$ the value of $\xi/\abs d^3$ is negative, while the bounds in (i) and (ii) are not. In case (iii) put $v=-\xi>0$. Then $\xi/\abs d^3=-g(v,\eta^2)\le-g(v,s_1)$, and on an interval the function $g(\cdot,s_1)$ takes its minimum at one of the ends.
+\end{proof}
+
+\subsection{The main test}
+
+We consider the pairs $p=(i,j)$ with $i>j$. A sum over $p$ runs over all these pairs.
+
+\begin{lemma}\label{lem:test}
+Let $B$ be a box and $c=(c_0,\dots,c_{n-1})$ any point of $(\R^2)^n$. For every pair $p=(i,j)$ let $K_p\subset\R^2\setminus\{0\}$ be a set that contains $x_i-x_j$ for every solution $x\in B$. Choose vectors $\lambda_i,\beta_p\in\R^2$ and numbers $u_p$ with
+\begin{equation}\label{eq:pair}
+ (\lambda_i-\lambda_j)\cdot f(d)-\beta_p\cdot(d-c_i+c_j)\le u_p\qquad\text{for all }d\in K_p,\ p=(i,j),
+\end{equation}
+and put $g_i=\lambda_i-\sum_{j<i}\beta_{(i,j)}+\sum_{j>i}\beta_{(j,i)}$. If
+\begin{equation}\label{eq:test}
+ \sum_i\lambda_i\cdot c_i-\sum_pu_p+\sum_i\min_{x\in B}g_i\cdot(x_i-c_i)>0,
+\end{equation}
+then $B$ contains no solution.
+\end{lemma}
+\begin{proof}
+Let $x\in B$ be a solution and $\delta_i=x_i-c_i$. We multiply the equation $F_i(x)=0$ by $\lambda_i$ and add over $i$. Since $f$ is odd,
+\[ \sum_i\lambda_i\cdot x_i=\sum_{p=(i,j)}(\lambda_i-\lambda_j)\cdot f(x_i-x_j)\le\sum_{p=(i,j)}\bigl(u_p+\beta_p\cdot(\delta_i-\delta_j)\bigr). \]
+Collecting the terms with $\delta_i$ we get $\sum_i\lambda_i\cdot c_i-\sum_pu_p+\sum_ig_i\cdot\delta_i\le0$, which contradicts~\eqref{eq:test}.
+\end{proof}
+
+If $c$ is the centre of $B$ and $h_v$ is half the side length of $B$ in the coordinate $v$, the last sum in~\eqref{eq:test} is $-\sum_vh_v\abs{g_v}$, where $v$ runs over all $2n$ coordinates.
+
+The lemma holds for every choice of the $\lambda_i$ and $\beta_p$. How they are found therefore needs no proof. The program obtains the $\lambda_i$ from three weighted least squares problems for a linear model of the equations, and it takes for $\beta_p$ roughly the mean slope of $(\lambda_i-\lambda_j)\cdot f$ on $K_p$. If the linear model shows that the test has no chance, it is left out. If the choice is poor, the test fails. In both cases the box is bisected.
+
+After a failed test the program selects one coordinate for the bisection and applies the lemma to both halves with the same $\lambda_i$, $\beta_p$ and $c$. Only one term of the last sum and the bounds $u_p$ of the pairs that contain the body in question change. A half that passes the test, or for which one of the sets $K_p$ is empty, is not searched any further. The rule that selects the coordinate is heuristic. It influences the number of boxes but not the validity of the result.
+
+\subsection{Bounds for the pairs}
+
+For a pair $p=(i,j)$ the box gives a rectangle $D_p$ that contains $x_i-x_j$. If both bodies lie in the same strip, we also use that $\eta_i\ge\eta_j$ by condition (b). Corollary~\ref{cor:bounds} and Lemma~\ref{lem:tidal} give a number $m_p>0$ with $r_{ij}^2\ge m_p$. We use $K_p=\{d\in D_p:\abs d^2\ge m_p\}$. If this set is empty, the box contains no solution. If $K_p$ does not reach one of the sides of $D_p$, the rectangle is first made smaller. The next lemma shows that~\eqref{eq:pair} has to be verified only on the boundary of $K_p$.
+
+\begin{lemma}\label{lem:saddle}
+Let $\alpha\in\R^2\setminus\{0\}$. For every $d\ne0$ the Hessian matrix of $\alpha\cdot f$ at $d$ has a positive and a negative eigenvalue. Hence, for every nonempty compact set $K\subset\R^2\setminus\{0\}$ and every $\beta\in\R^2$, the function $\alpha\cdot f(d)-\beta\cdot d$ takes its maximum over $K$ on the boundary of $K$.
+\end{lemma}
+\begin{proof}
+Rotate the plane so that $d=(r,0)$, and let $\alpha=(a,b)$. A direct computation gives the Hessian matrix
+\begin{equation}\label{eq:hessian}
+ \frac1{r^4}\begin{pmatrix}6a&-3b\\-3b&-3a\end{pmatrix}
+\end{equation}
+with determinant $-(18a^2+9b^2)/r^8<0$. At a maximum in the interior of $K$ it would have to be negative semidefinite.
+\end{proof}
+
+For $\alpha=0$ the function is linear and the last statement holds as well.
+
+The boundary of $K_p$ is contained in the union of the edges of $D_p$ and the circle $\abs d^2=m_p$. On the circle the function in Lemma~\ref{lem:saddle} is equal to the linear function $(m_p^{-3/2}\alpha-\beta)\cdot d$. So it is at most $\sqrt{m_p}\,\abs{m_p^{-3/2}\alpha-\beta}$, and also at most the maximum of the linear function over the corners of $D_p$. The program uses the smaller of these two numbers.
+
+The part of an edge on which $\abs d^2\ge m_p$ consists of at most two intervals. They are cut into at most nine pieces in total. If a function $\varphi$ on an interval of length $w$ has the values $\varphi_0$ and $\varphi_1$ at the ends, then $\varphi\le\max(\varphi_0,\varphi_1)+\frac{w^2}8\max\abs{\varphi''}$. The second derivative is bounded by the following lemma.
+
+\begin{lemma}\label{lem:edge}
+Let $\alpha\in\R^2$, $d\in\R^2\setminus\{0\}$, let $e$ be a unit vector and $v=(e\cdot d)^2/\abs d^2$. The second derivative of $\alpha\cdot f$ at $d$ in the direction $e$ is at most $3(1+v)\abs\alpha\,\abs d^{-4}$ in absolute value.
+\end{lemma}
+\begin{proof}
+With the notation of~\eqref{eq:hessian} let $e=(\cos\omega,\sin\omega)$, so $v=\cos^2\omega$. The second derivative is $r^{-4}\bigl(a(9v-3)-6b\cos\omega\sin\omega\bigr)$. By the inequality of Cauchy and Schwarz its absolute value is at most $r^{-4}\abs\alpha\sqrt{(9v-3)^2+36v(1-v)}=r^{-4}\abs\alpha\sqrt{45v^2-18v+9}$. The claim follows from $9(1+v)^2-(45v^2-18v+9)=36v(1-v)\ge0$.
+\end{proof}
+
+On a piece of an edge $v$ is largest at one of the ends. The same holds for $1/\abs d$, unless the piece contains the foot of the perpendicular from 0. In that case $1/\abs d$ is largest there.
+
+\subsection{Rounding errors}
+
+All computations described so far are done in single precision, with the unit roundoff $u=2^{-24}$. The program uses additions, subtractions, multiplications, divisions, square roots and fused multiply-adds, which are all rounded correctly. The only other step is a first approximation of $q^{-1/2}$, which is read off from the bit pattern of $q$. Every bound is then moved outwards by a margin of at least $128u$, relative to the sum of the absolute values of the terms that went into it. Two auxiliary functions, approximations of $q^{-1/2}$ and $q^{-1/3}$, were tested for all single precision arguments that can occur. Appendix~\ref{app:rounding} contains the error analysis. It shows that less than a third of the margin is needed in every step of these computations.
+
+\subsection{Small boxes}\label{sec:small}
+
+If all sides of a box are shorter than $0.03$ and the main test has not discarded it, the box is passed on to a second routine. This routine works in double precision with margins of $2^{-46}$, again 128 roundoff units, and does not use the conditions (b) and (c). It continues the bisection with the conditions $\sum_ix_i=0$ and $\abs{x_i}\le R$, the force ranges, and a simple form of Lemma~\ref{lem:test} in which each force is replaced by a linear function and an error bound. The error bound comes from the following lemma, which is applied on a small grid. The program also contains a test for pairs of bodies that are very close to each other. It is not used here, because all distances in the boxes that are passed on are larger than $0.3$.
+
+\begin{lemma}\label{lem:interpolation}
+Let $\varphi$ be twice continuously differentiable on a rectangle with sides $h_1$ and $h_2$, and let $\varphi^*$ be the function of the form $a+b\xi+c\eta+e\xi\eta$ that agrees with $\varphi$ at the four corners. Then
+\[ \varphi\ge\varphi^*-\frac{h_1^2}8\max(0,\sup\varphi_{\xi\xi})-\frac{h_2^2}8\max(0,\sup\varphi_{\eta\eta}). \]
+\end{lemma}
+\begin{proof}
+Let $L$ be the linear function that agrees with a function $\psi$ at the ends of an interval $[s,t]$. Then $\psi(\xi)-L(\xi)=-\frac12\psi''(\zeta)(\xi-s)(t-\xi)$ for some $\zeta\in[s,t]$, and $(\xi-s)(t-\xi)\le(t-s)^2/4$. Interpolate $\varphi$ first in $\xi$. The result is a convex combination of the values of $\varphi$ on the two sides of the rectangle on which $\xi$ is constant. Then interpolate these two functions of $\eta$.
+\end{proof}
+
+The same bound for $-\varphi$ gives an estimate from above. On every cell of the grid the difference of $\varphi^*$ and a linear function takes its extreme values at the corners. So the values of a component of $f$ at the points of the grid, together with bounds for $\varphi_{\xi\xi}$ and $\varphi_{\eta\eta}$, show how far this component is from a linear function. Suppose that the two components $f_1$, $f_2$ of $f$ satisfy $\abs{f_q(d)-\ell_q(d)}\le\varepsilon_q$ on $D_p$ with linear functions $\ell_q$. Then~\eqref{eq:pair} holds if $\beta_p\cdot d$ is the homogeneous linear part of $\alpha_1\ell_1+\alpha_2\ell_2$ and $u_p=\alpha_1\ell_1(c_i-c_j)+\alpha_2\ell_2(c_i-c_j)+\abs{\alpha_1}\varepsilon_1+\abs{\alpha_2}\varepsilon_2$, where $\alpha=\lambda_i-\lambda_j$. If the test fails, the routine chooses other multipliers for every coordinate. The inequality at the end of the proof of Lemma~\ref{lem:test}, used for these multipliers and for their negatives, gives an interval for this coordinate, and this may shrink the box.
+
+The routine is finished with a box when the box has been discarded, or when all its sides are shorter than $10^{-7}$ and Lemma~\ref{lem:unique} below holds for the cube with the same centre and with half side length $10^{-7}$. This cube contains the box. If a side shorter than $10^{-11}$ had to be bisected, or if one of the boxes passed on led to more than two million boxes, the program would stop with an error. Neither happened.
+
+\section{Isolating and comparing solutions}\label{sec:isolate}
+
+Consider configurations with $x_0=(R,0)$ and $R>0$. They are described by the $2n-1$ unknowns
+\[ u=(R,\xi_1,\eta_1,\dots,\xi_{n-1},\eta_{n-1}). \]
+There is one equation more than unknowns, but the second component of $F_0(x)=0$ follows from the other equations. To see this, write $v\times w$ for the determinant of two plane vectors $v$ and $w$. For all $x$ we have
+\[ \sum_ix_i\times F_i(x)=-\sum_{i<j}(x_i-x_j)\times f(x_i-x_j)=0. \]
+If all other components of the $F_i(x)$ vanish, this sum is $R$ times the second component of $F_0(x)$. We omit this component and write $F(u)=0$ for the remaining system of $2n-1$ equations. Each of these equations belongs to one body.
+
+The next lemma is a form of the test of Krawczyk~\cite{Kr69}.
+
+\begin{lemma}\label{lem:unique}
+Let $c$ be a point in the space of the unknowns, $J=DF(c)$ and $\rho>0$. Let $\bar r_{ij}=r_{ij}(c)-4\rho$ and suppose that all $\bar r_{ij}$ are positive. For an equation $s$ that belongs to body $i$ let $q_s=\sum_{j\ne i}100\rho^2/\bar r_{ij}^4$. If there is a matrix $Y$ with
+\begin{equation}\label{eq:krawczyk}
+ \abs{(YF(c))_v}+\sum_s\abs{Y_{vs}}q_s+\rho\sum_k\abs{(1-YJ)_{vk}}<\rho\qquad\text{for every }v,
+\end{equation}
+then the cube $\{u:\max_v\abs{u_v-c_v}\le\rho\}$ contains exactly one zero of $F$.
+\end{lemma}
+\begin{proof}
+Write $F(u)=F(c)+J(u-c)+Q(u)$ and $\|w\|=\max_v\abs{w_v}$. If $u$ is in the cube, both coordinates of every difference $x_i-x_j$ are within $2\rho$ of their values at $c$. In particular $r_{ij}(u)>\bar r_{ij}$. All second partial derivatives of the components $f_1$, $f_2$ of $f$ are at most $6\abs d^{-4}$ in absolute value. For $\partial^2/\partial\xi^2$ and $\partial^2/\partial\eta^2$ this is Lemma~\ref{lem:edge}. The mixed derivatives are of the same kind, because $f$ is a gradient and therefore $\partial f_1/\partial\eta=\partial f_2/\partial\xi$. So in the cube the first partial derivatives of $f_1$ and $f_2$ differ from their values at $c$ by at most $6\cdot(2\rho+2\rho)/\bar r_{ij}^4=24\rho/\bar r_{ij}^4$. If $u$ and $u'$ are in the cube, the difference $x_i-x_j$ changes between them by at most $2\|u-u'\|$ in each of its two coordinates, and therefore
+\[ \abs{Q_s(u)-Q_s(u')}\le\sum_{j\ne i}2\cdot\frac{24\rho}{\bar r_{ij}^4}\cdot2\|u-u'\|\le\frac{q_s}\rho\|u-u'\|. \]
+As $Q(c)=0$, this also shows $\abs{Q_s(u)}\le q_s$. By~\eqref{eq:krawczyk} the map $u\mapsto u-YF(u)=c-YF(c)+(1-YJ)(u-c)-YQ(u)$ takes the cube into itself and is a contraction. It has exactly one fixed point. By~\eqref{eq:krawczyk} the matrix $1-YJ$ has norm less than 1, so $YJ$ and $Y$ are invertible, and the fixed points are the zeros of $F$.
+\end{proof}
+
+The proof also shows that $DF$ is invertible at the zero. In the cube the sum of the absolute values in row $s$ of $DF(u)-J$ is at most $q_s/\rho$, so that $1-Y\,DF(u)$ has norm less than 1 by~\eqref{eq:krawczyk}.
+
+The search ends with a finite list of cubes with $\rho=10^{-7}$, each of which contains exactly one zero of $F$. Different cubes may contain the same solution, and different solutions may belong to the same configuration. This is decided in decimal arithmetic with 50 digits, where all rounding errors are far below the tolerances used.
+
+For every cube Lemma~\ref{lem:unique} is verified once more. Newton's method then gives a point for which the lemma holds with $\rho=10^{-20}$. The program checks that the new cube lies in the old one, so both contain the same solution, and its coordinates are now known with an error of at most $10^{-20}$. The computed point is rotated so that a furthest body lies at $(R,0)$. After this step the error is still below $10^{-19}$.
+
+Two solutions belong to the same configuration if and only if one of them can be turned into the other by a rotation or a reflection, up to the numbering. Such a motion takes furthest bodies to furthest bodies. It is therefore enough to compare the first solution with those positions of the second one and of its mirror image in which a furthest body lies at $(R,0)$. The program tries all bodies whose distance from 0 is within $10^{-15}$ of the largest one, so that no furthest body is missed. If in one of these positions all coordinates agree to $10^{-15}$, and if Lemma~\ref{lem:unique} shows that the first solution is the only one within $10^{-12}$, then the two are equal. In this way one representative of every configuration is kept. The representatives are different configurations, because their sorted lists of mutual distances differ by more than $10^{-11}$ in at least one place.
+
+The same comparison of a representative with itself gives the rotations and reflections that leave it unchanged. No symmetry can be missed, because the coordinates are known with an error below $10^{-19}$ and the comparison allows differences of $10^{-15}$. In particular this shows whether there is a mirror axis.
+
+\section{The search for nine bodies}\label{sec:computation}
+
+The first program starts with the 6,435 boxes of Section~\ref{sec:bounds} and proceeds as described in Section~\ref{sec:discard}. The vector $z$, the bounds of Corollary~\ref{cor:bounds} and the list of these boxes are verified in exact rational arithmetic. Table~\ref{tab:search} shows the size of the search.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lr}
+\toprule
+boxes at the start & 6,435\\
+boxes visited in single precision & 2,490,833,072\\
+small boxes passed on to double precision & 8,332\\
+boxes visited in double precision & 27,044\\
+cubes with exactly one solution & 996\\
+different configurations & 42\\
+configurations with a mirror axis & 39\\
+\bottomrule
+\end{tabular}
+\caption{The search of the first program for nine bodies.}\label{tab:search}
+\end{table}
+
+The first two runs were made on a graphics card (NVIDIA GeForce RTX 3060). For this purpose the processor computed the top of the search tree level by level until at least 250,000 boxes were open. This gave 313,495 boxes, and the graphics card searched the subtrees below them. In the second run the larger subtrees were divided further, which made 597,500 subtrees. The two runs took 312 and 335 seconds. For every subtree the program recorded the number of boxes, the number of small boxes passed on, and a sum of 32-bit hash values that depend on the coordinates, the result of the test and the outcome for every box. The two runs agree in every one of the 313,495 subtrees.
+
+The proof does not rely on these runs. They only determine how the tree is divided into subtrees. The proof rests on a later run of a program in Java on an ordinary processor (AMD Ryzen 5 3600), which computed every box of the tree again. This took about ten hours with ten threads. The log covers 25 hours, because the run was paused several times. The Java language prescribes the result of every floating point operation, and this program performs the same operations as the one for the graphics card. All numbers and hash sums of the 597,500 subtrees were the same, and the 8,332 small boxes were the same bit for bit.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for nine bodies]
+By Lemma~\ref{lem:normal} every central configuration of nine equal masses has a copy in normal form in one of the 6,435 boxes. During the search a part of a box was discarded only if it contains no solution in normal form, and the two closed halves of a bisected box cover it. The search came to an end and no box was left undecided. So every copy in normal form lies in one of the 996 cubes. Each cube contains exactly one zero of $F$. In the cubes $R>1.38$, and by Lemma~\ref{lem:unique} no two bodies coincide there, so this zero is a solution by the argument at the beginning of Section~\ref{sec:isolate}. The comparison described there shows that these 996 solutions belong to exactly 42 different configurations, 39 of which have a mirror axis.
+\end{proof}
+
+\section{The second program and the search for ten bodies}\label{sec:second}
+
+For ten bodies the first program visits about $4.6\cdot10^{10}$ boxes (Section~\ref{sec:checks}). On our processor this would take more than a week. We therefore used the second program, which needs about a fifth of the boxes. It was written from the statements and proofs of the lemmas, without looking at the code of the first one, and at first it was only meant to check the result for nine bodies.
+
+The second program uses the normal form of Lemma~\ref{lem:normal} with five strips. The simple conditions are those of Section~\ref{sec:discard}, except that Lemma~\ref{lem:tidal} is not used and that a cut of $D_p$ by $\abs d^2\ge m$ is also carried over to the coordinates of the box. The lower bound for the squared distances is the same for all pairs, namely a number $m$ slightly smaller than the $1/P$ of Corollary~\ref{cor:bounds}. The main test is that of Lemma~\ref{lem:test}, and by Lemma~\ref{lem:saddle} the numbers $u_p$ are again found on the boundary of $K_p$. On the circle $\abs d^2=m$ the function in Lemma~\ref{lem:saddle} is linear. If $m^{-3/2}\alpha-\beta\ne0$, its maximum on the circle is attained in the direction of this vector. If this point lies in $D_p$, its value is used. Otherwise the maximum over the part of the circle in $D_p$ is attained where the circle meets an edge of $D_p$, and such points belong to the edges. If $m^{-3/2}\alpha-\beta=0$, the function is 0 on the circle, and the program uses this value.
+
+The two programs differ in the bounds on the edges, in the choice of the multipliers, in the use that is made of a failed test, and in the way the search ends. The second program treats eight boxes at the same time with the vector instructions of the processor.
+
+\subsection{Edges}
+
+By symmetry it is enough to consider an edge on which $\eta$ is constant.
+
+\begin{lemma}\label{lem:hermite}
+Let $\eta\in\R$, $s<t$, $w=t-s$ and $d(\xi)=(\xi,\eta)$ for $\xi\in[s,t]$. Let $r_s=\abs{d(s)}$, $r_t=\abs{d(t)}$ and let $\rho>0$ be the minimum of $\abs{d(\xi)}$ on $[s,t]$. Put
+\[ W_0=r_s^2,\qquad W_1=r_s^2+\tfrac23ws,\qquad W_2=r_t^2-\tfrac23wt,\qquad W_3=r_t^2 \]
+and suppose that $W_1$ and $W_2$ are positive. Let $e(\xi)=d(\xi)/\abs{d(\xi)}$ and
+\[\begin{aligned}
+ \xi_0&=s,&\quad \xi_1&=s+\frac{w\,r_s^2}{3W_1},&\quad \xi_2&=t-\frac{w\,r_t^2}{3W_2},&\quad \xi_3&=t,\\
+ E_0&=\frac{e(s)}{W_0},& E_1&=\frac{e(s)+\frac w3e'(s)}{W_1},& E_2&=\frac{e(t)-\frac w3e'(t)}{W_2},& E_3&=\frac{e(t)}{W_3}.
+\end{aligned}\]
+Then for all $\alpha,\beta\in\R^2$ and all $\xi\in[s,t]$
+\[ \alpha\cdot f(d(\xi))-\beta\cdot d(\xi)\le\max_{0\le k\le3}\bigl(\alpha\cdot E_k-\beta\cdot d(\xi_k)\bigr)+\frac{10}{384}\,\frac{w^4}{\rho^6}\abs\alpha. \]
+\end{lemma}
+\begin{proof}
+Let $r=\abs{d(\xi)}$ and $q=\xi^2/r^2$. The fourth derivative of $e$ is
+\[ e''''=\frac1{r^9}\bigl(15\xi\eta^2(3\eta^2-4\xi^2),\ 3\eta(3\eta^4-24\xi^2\eta^2+8\xi^4)\bigr), \]
+and therefore
+\[\begin{aligned}
+ 100-r^8\abs{e''''}^2&=1575q^4-3060q^3+1890q^2-324q+19\\
+ &=1575\Bigl(q^2-\frac{34}{35}q+\frac{17}{200}\Bigr)^2+\frac{3807}{28}q^2-\frac{639}{10}q+\frac{12193}{1600}.
+\end{aligned}\]
+This is positive, because the quadratic polynomial at the end has a negative discriminant. So $\abs{e''''}\le10r^{-4}$. Let $H$ be the cubic polynomial that has the same values and first derivatives as $e$ at $s$ and $t$. The error formula for Hermite interpolation, applied to $\alpha\cdot e$, gives $\abs{\alpha\cdot(e-H)}\le\frac{10}{384}\abs\alpha w^4\rho^{-4}$ on $[s,t]$.
+
+Let $B_0,\dots,B_3$ be the Bernstein polynomials of degree 3 on $[s,t]$. The coefficients of a cubic polynomial $g$ in this basis are $g(s)$, $g(s)+\frac w3g'(s)$, $g(t)-\frac w3g'(t)$ and $g(t)$. This gives
+\[ r^2=\sum_kW_kB_k,\qquad r^2d(\xi)=\sum_kW_k\,d(\xi_k)B_k,\qquad H=\sum_kW_kE_kB_k. \]
+Hence $r^{-2}\alpha\cdot H-\beta\cdot d$ is a weighted mean of the four numbers $\alpha\cdot E_k-\beta\cdot d(\xi_k)$ with the weights $W_kB_k\ge0$, and it is at most their maximum. The claim follows from $\alpha\cdot f(d)=r^{-2}\alpha\cdot e=r^{-2}\alpha\cdot H+r^{-2}\alpha\cdot(e-H)$ and $r\ge\rho$.
+\end{proof}
+
+The remainder in this lemma is of fourth order in $w$, while the one that the first program uses is of second order. The points $\xi_k$ and the vectors $E_k$ do not depend on $\alpha$ and $\beta$, so they are computed only once for every box.
+
+If $w\le\rho$, the condition of the lemma is satisfied, because then $W_1$ and $W_2$ are at least $\frac89\rho^2$. For $W_1$ this is seen as follows. If $s\ge0$, then $W_1\ge r_s^2$. If $s<0<t$, then $\rho=\abs\eta\ge w$ and $W_1=\eta^2+s^2+\frac23ws\ge\rho^2-\frac19w^2$. If $t\le0$, then $W_1=\eta^2+(\abs t+w)(\abs t+\frac13w)\ge r_t^2=\rho^2$. The case of $W_2$ is symmetric.
+
+The parts of the edges on which $\abs d^2\ge m$ are divided into pieces, at most four on every edge. If a whole edge lies inside the circle, the program replaces it by the corner of $D_p$ that is furthest from 0. An additional point can only make the bound larger. This gives pieces with $s=t$, for which all four points coincide and the inequality in Lemma~\ref{lem:hermite} is trivial.
+
+The program takes the largest remainder of all pieces that belong to a pair and uses it for the whole pair. If one of the pieces is longer than its $\rho$, the program does not use the lemma for this pair and takes $10^{30}\abs\alpha$ as the remainder. This is enough. On an edge part the linear function $-\beta\cdot d$ is largest at one of the ends, and $\abs{f(d)}\le1/m$. So the function in Lemma~\ref{lem:saddle} exceeds its larger value at the two ends by at most $2\abs\alpha/m$, and both ends are among the points that are evaluated.
+
+If all pieces of a pair satisfy $w\le\rho$, the points where two pieces meet need not be evaluated. Let two pieces of lengths $w$ and $w'$ meet at $b$. If $w=w'=0$, the inner points on both sides are equal to $b$. Otherwise $r^2$, $r^2d$ and the polynomials $H$ of the two pieces have the same value and the same first derivative at $b$ on both sides. If $g_2$ is the third Bernstein coefficient of such a function on the left piece and $g_1'$ the second one on the right piece, its value at $b$ is $(w'g_2+wg_1')/(w+w')$. So the value of $r^{-2}\alpha\cdot H-\beta\cdot d$ at $b$ is a weighted mean of the values that belong to $\xi_2$ on the left piece and to $\xi_1$ on the right piece. The weights are $w'W_2$ and $wW_1'$, where $W_1'$ belongs to the right piece, and they are not negative.
+
+\subsection{Multipliers and cuts}
+
+With the best possible numbers $u_p$, the left side of~\eqref{eq:test} is a concave function of the multipliers $\lambda_i$ and $\beta_p$. The second program maximises a smooth approximation of this function with Newton's method. It stops as soon as the test succeeds, after ten steps, or earlier if there is little progress. As before, this choice needs no proof.
+
+A failed test still gives information about the solutions in the box.
+
+\begin{lemma}\label{lem:cut}
+In the situation of Lemma~\ref{lem:test} let $S$ be the left side of~\eqref{eq:test}. Let $v$ run over the $2n$ coordinates, and let $[a_v,b_v]$ be the sides of $B$. Then every solution $x\in B$ satisfies
+\[ x_v\le a_v-\frac S{g_v}\quad\text{if }g_v>0,\qquad x_v\ge b_v-\frac S{g_v}\quad\text{if }g_v<0. \]
+\end{lemma}
+\begin{proof}
+Let $\mu_v$ be the minimum of $g_v(y-c_v)$ over $y\in[a_v,b_v]$. The proof of Lemma~\ref{lem:test} shows that $\sum_i\lambda_i\cdot c_i-\sum_pu_p+\sum_vg_v(x_v-c_v)\le0$. We subtract $S=\sum_i\lambda_i\cdot c_i-\sum_pu_p+\sum_v\mu_v$ and get $\sum_v\bigl(g_v(x_v-c_v)-\mu_v\bigr)\le-S$. All terms of this sum are nonnegative, so each of them is at most $-S$. If $g_v>0$, then $\mu_v=g_v(a_v-c_v)$, and if $g_v<0$, then $\mu_v=g_v(b_v-c_v)$.
+\end{proof}
+
+The program applies this lemma with the multipliers of every step of the iteration. If nothing is left of the box, it is discarded. If all its sides have become shorter than $0.03$, it is passed on to the final routine described below. Otherwise one of its sides is divided, and both closed parts are searched. The side is not divided in the middle but at 49 percent of its length. Otherwise solutions with a mirror axis would often lie exactly on the boundary between two boxes. The rule that selects the side is again heuristic.
+
+\subsection{The end of the search}\label{sec:end}
+
+As in the first program, boxes with all sides shorter than $0.03$ are passed on to a routine that works in double precision with margins of $2^{-46}$. This routine does not use the conditions (b) and (c). For ten bodies there are solutions at which the Jacobian matrix is nearly singular (Section~\ref{sec:list}). Near such a solution a box with sides parallel to the axes would have to be divided very often. The routine therefore works with slanted boxes $\{c+Qt:\abs{t_k}\le T_k\}$, where $c$ is a point in the space of the unknowns $u$ of Section~\ref{sec:isolate} and $Q$ is a matrix whose columns are approximately the right singular vectors of the Jacobian matrix at the centre of the original box.
+
+\begin{lemma}\label{lem:end}
+Let $c$ be a point in the space of the unknowns at which no two bodies coincide, let $J=DF(c)$, let $Q$ be a square matrix, and let $u=c+Qt$ be a zero of $F$. For a pair $p=(i,j)$ let $\pi_p$ be the value of $x_i-x_j$ at $c$ and $\pi_p+\varepsilon_p$ its value at $u$, and suppose that $\abs{\varepsilon_p}<\abs{\pi_p}$ for all $p$. Put $R_p=f(\pi_p+\varepsilon_p)-f(\pi_p)-Df(\pi_p)\varepsilon_p$. Let $y$ be a row vector with one entry for every equation. Write $y_i\in\R^2$ for the two entries that belong to body $i$, with 0 for the component of $F_0$ that was omitted, and put $a_p=y_i-y_j$. Then for every $k$
+\begin{equation}\label{eq:end}
+ t_k=-yF(c)-\sum_l\bigl((yJQ)_l-\delta_{kl}\bigr)t_l+\sum_pa_p\cdot R_p,
+\end{equation}
+where $\delta_{kl}$ is 1 for $k=l$ and 0 otherwise, and where
+\[ \Bigl|a_p\cdot R_p-\frac12D^2(a_p\cdot f)(\pi_p)[\varepsilon_p,\varepsilon_p]\Bigr|\le\frac{4\abs{a_p}\abs{\varepsilon_p}^3}{(\abs{\pi_p}-\abs{\varepsilon_p})^5}. \]
+\end{lemma}
+\begin{proof}
+For $p=(i,j)$ the function $F_i$ contains the term $-f(x_i-x_j)$ and $F_j$ contains $+f(x_i-x_j)$. So $0=yF(u)=yF(c)+yJQt-\sum_pa_p\cdot R_p$, which is~\eqref{eq:end}. For the estimate we need the third derivative of $f$ along a line, which by symmetry may be taken parallel to the first axis. With $r=\abs d$ and $q=\xi^2/r^2$ it is
+\[ \frac{\partial^3f}{\partial\xi^3}=\frac1{r^9}\bigl(-24\xi^4+72\xi^2\eta^2-9\eta^4,\ \xi\eta(45\eta^2-60\xi^2)\bigr), \]
+and $576-r^{10}\abs{\partial^3f/\partial\xi^3}^2=45(1-q)(11+2q+35q^2)\ge0$. So it is at most $24r^{-5}$ in absolute value, and the claim follows from Taylor's formula with $24/3!=4$.
+\end{proof}
+
+For a slanted box, bounds for all $t_l$ on the right side of~\eqref{eq:end} give an interval for $t_k$. The second derivatives are bounded in two ways, pair by pair and as one quadratic form in $t$ in which terms of different pairs can cancel. The better bound is used. The rows $y$ are taken from an approximation of $Q^{-1}J^{-1}$, and also from two variants in which the smallest singular value of $J$, or the two smallest, are left out. The lemma holds for every $y$, so this choice needs no proof. The new intervals are intersected with the old ones, and the slanted box is cut down to the part that can lie in the original box. If the progress is small, the slanted box is halved in the direction of its largest $T_k$.
+
+The routine is finished with a slanted box in one of three cases. Either the box is empty, for example because the largest possible distance of two bodies is smaller than $\sqrt m$. Or it lies in a cube that was found before and contains exactly one zero of $F$. Or it lies in a cube with half side length $10^{-7}$ for which Lemma~\ref{lem:unique} holds, and this cube is recorded. A box for which none of this happens would be marked as undecided, and the checking program would reject the search. This did not occur.
+
+\subsection{The computation}
+
+The search is divided into pieces. The program first follows the search from the boxes at the start through twelve successive divisions, or through nine for nine bodies. The boxes that are open then, together with those that have become small enough for the final routine before, are the pieces. For every piece the program writes a line that contains a checksum of the box, the numbers of boxes and all solutions found. The search below a piece does not depend on the order of the computation or on the number of threads, so a piece can be computed again and must give the same line.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrr}
+\toprule
+ & $n=9$ & $n=10$\\
+\midrule
+boxes at the start & 495 & 715\\
+pieces & 43,560 & 360,261\\
+boxes visited in single precision & 500,597,729 & 8,259,473,826\\
+small boxes passed on to double precision & 12,483 & 138,426\\
+cubes with exactly one solution & 54 & 102\\
+different configurations & 42 & 67\\
+configurations with a mirror axis & 39 & 55\\
+\bottomrule
+\end{tabular}
+\caption{The searches of the second program for nine and ten bodies.}\label{tab:search2}
+\end{table}
+
+The proof for ten bodies rests on one run of the checking program on 27 December 2026. It verified the vector $z$, the bounds of Corollary~\ref{cor:bounds} and the strips in exact rational arithmetic, let the second program make the list of the pieces and compute all of them, and compared the solutions as described in Section~\ref{sec:isolate}. For 342,505 of the pieces there were lines from an earlier run, and the new lines were identical. The run took about twelve hours with twelve threads on the same processor as before. Its log covers 14 hours, because the run was paused for almost two hours. Table~\ref{tab:search2} shows the size of the search.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for ten bodies]
+By Lemma~\ref{lem:normal} every central configuration of ten equal masses has a copy in normal form in one of the 715 boxes. During the search a part of a box was discarded or cut off only if it contains no solution in normal form or lies in one of the recorded cubes. The closed parts of a divided box cover it. For the slanted boxes this holds up to rounding errors, which are covered by the margins described in Appendix~\ref{app:second}. All 360,261 pieces were searched completely, and no box was left undecided. So every copy in normal form lies in one of the 102 cubes. Each cube contains exactly one zero of $F$. In the cubes $R>1.44$, and by Lemma~\ref{lem:unique} no two bodies coincide there, so this zero is a solution by the argument at the beginning of Section~\ref{sec:isolate}. The comparison described there shows that these 102 solutions belong to exactly 67 different configurations, 55 of which have a mirror axis.
+\end{proof}
+
+The second program also made the complete search for nine bodies. On 28 December 2026 the checking program computed all 43,560 pieces of this search again, in 47 minutes with eight threads, and all lines were identical. The comparison of its 54 solutions gave the same 42 configurations as the first program.
+
+\section{The lists}\label{sec:list}
+
+Tables~\ref{tab:list} and~\ref{tab:list10} give for every configuration the sum $U=\sum_{i<j}1/r_{ij}$ and the radius $R=\max_i\abs{x_i}$, both in the scale of~\eqref{eq:cc}, and the symmetry group. $D_k$ stands for $k$ mirror axes together with the rotations by multiples of $2\pi/k$, and $C_1$ means that there is no symmetry. About symmetry the theorem only says how many configurations have a mirror axis, and this is determined by the checking program. The numbers $k$ were found by two separate scripts with the comparison of Section~\ref{sec:isolate}. No configuration has a rotational symmetry without having a mirror axis. The lists are sorted by $U$. Since $\sum_i\abs{x_i}^2=U$ by Lemma~\ref{lem:iu}, the product $\bigl(\sum_i\abs{x_i}^2\bigr)^{1/2}U$, which does not depend on the scale, is equal to $U^{3/2}$.
+
+The tables also give the index, the number of negative eigenvalues of the second derivative of $\frac12\sum_i\abs{x_i}^2+U$ at the solution. It was computed in floating point arithmetic and is not part of the theorem.
+
+\subsection{Nine bodies}
+
+Table~\ref{tab:list} and Figure~\ref{fig:shapes} show the 42 configurations of nine bodies. Number 3 is a regular octagon with the ninth mass at its centre, number 25 is the regular 9-gon, and number 42 is the configuration on a line. The configurations 27, 30 and 36 have no mirror axis. According to the computed index, numbers 1 and 3 are the only local minima of $\bigl(\sum_i\abs{x_i}^2\bigr)^{1/2}U$.
+
+The 42 entries for $n=9$ in the tables of Ferrario~\cite{F02} correspond one to one to our list. There is one difference in the data. The entry with $U^{3/2}=89.80038558$, our number 26, is marked there as having no mirror axis. However, the coordinates printed in~\cite{F02} do have a mirror axis within the accuracy of the table, and only with this symmetry do the 42 entries give the sum $-1/72$ that is stated there for $n=9$ (see Section~\ref{sec:checks}).
+
+\begin{table}[!ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{table.tex}
+\caption{The 42 planar central configurations of nine equal masses. $U$ and $R$ are rounded to ten decimals.}\label{tab:list}
+\end{table}
+
+\begin{figure}[p]
+\centering
+\input{shapes.tex}
+\caption{The 42 configurations of nine equal masses, all in the scale of equation~\eqref{eq:cc}. The numbers are those of Table~\ref{tab:list}. Dashed lines are mirror axes. The three configurations without a mirror axis (27, 30 and 36) are drawn with open circles.}\label{fig:shapes}
+\end{figure}
+
+\subsection{Ten bodies}
+
+Table~\ref{tab:list10} and Figure~\ref{fig:shapes10} show the 67 configurations of ten bodies. Number 11 is a regular 9-gon with the tenth mass at its centre, number 46 is the regular decagon, and number 67 is the configuration on a line. Twelve configurations have no mirror axis, namely 17, 21, 22, 27, 32, 38, 39, 42, 48, 50, 53 and 60. According to the computed index, numbers 1 and 3 are the only local minima of $\bigl(\sum_i\abs{x_i}^2\bigr)^{1/2}U$ for ten bodies, as they are for nine.
+
+The configurations 44, 45 and 46 are close to each other. In number 44 the distances of the bodies from the centre lie between $1.5445$ and $1.5890$, in number 45 between $1.5497$ and $1.5930$, and in number 46, the regular decagon, they are all equal to $1.5690$. The three values of $U$ agree to within $5\cdot10^{-7}$, and the matrix of second derivatives has eigenvalues of absolute value between $10^{-4}$ and $10^{-3}$ there. Numerical searches can easily miss one of them.
+
+For $n=10$ the tables of Ferrario~\cite{F02} have 64 entries. Their coordinates agree with 64 different configurations of our list. The numbers 27, 45 and 46 are missing. The entry with $U^{3/2}=122.14138716$ is marked there with ten rotational symmetries, like the regular decagon, but its coordinates are those of number 44. Number 27 has no mirror axis, and its value of $U$ differs from that of number 28 by less than $10^{-5}$. In~\cite{DZD22} it is noted that the 64 entries do not satisfy the equation from topology that we use in Section~\ref{sec:checks}. The authors count 67 configurations for $n=10$, as we do, but state that 11 of them have no mirror axis. We find twelve.
+
+\begin{table}[!ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{table10.tex}
+\caption{The 67 planar central configurations of ten equal masses. $U$ and $R$ are rounded to ten decimals.}\label{tab:list10}
+\end{table}
+
+\begin{figure}[p]
+\centering
+\input{shapes10.tex}
+\caption{The 67 configurations of ten equal masses, all in the scale of equation~\eqref{eq:cc}. The numbers are those of Table~\ref{tab:list10}. Dashed lines are mirror axes. The twelve configurations without a mirror axis are drawn with open circles.}\label{fig:shapes10}
+\end{figure}
+
+\section{Checks}\label{sec:checks}
+
+\paragraph{Fewer bodies.} With $n=5,\dots,8$ the two programs give the numbers in Table~\ref{tab:small}. For $n\le7$ they agree with~\cite{MZ19}, and for $n=8$ with~\cite{VO26}. For $n=8$ two of the 20 configurations have no mirror axis. All these searches for $n\le8$ were done completely on the processor by both programs, so they also prove the list for $n=8$, independently of the computation in~\cite{VO26}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{crrrr}
+\toprule
+$n$ & configurations & with mirror axis & boxes, first program & boxes, second program\\
+\midrule
+5 & 5 & 5 & 19,884 & 8,859\\
+6 & 9 & 9 & 362,228 & 104,269\\
+7 & 14 & 14 & 7,815,217 & 1,540,101\\
+8 & 20 & 18 & 145,600,073 & 30,350,403\\
+9 & 42 & 39 & 2,490,833,072 & 500,597,729\\
+10 & 67 & 55 & (45,668,911,825) & 8,259,473,826\\
+\bottomrule
+\end{tabular}
+\caption{Results and number of boxes for five to ten bodies. The search of the first program for ten bodies was made on the graphics card and is not part of the proof.}\label{tab:small}
+\end{table}
+
+\paragraph{Two programs for nine bodies.} The two programs were written separately. They use different strips, different bounds on the edges and different multipliers, and they end the search in different ways. Both made the complete search for nine bodies on the processor and gave the same 42 configurations. What they have in common is listed in Section~\ref{sec:trust}.
+
+\paragraph{Ten bodies on the graphics card.} The first program made the search for ten bodies twice on the graphics card. Both runs visited 45,668,911,825 boxes and agree in every one of the 752,345 subtrees of the first run. In the second run the larger subtrees were divided further, which made 3,011,449 subtrees. Both gave the same 67 configurations. The processor repeated 781 subtrees of the second run, namely all that contain small boxes for the final routine, and 5,529 others that were drawn at random. This is $0.45$ percent of all boxes, and all numbers and hash sums were the same. Another search on the graphics card with seven strips instead of eight visited 47,926,356,660 boxes and also gave the 67 configurations. Finally, a version of the second program for the graphics card, with other rules for the multipliers and the bisection, visited 6,632,338,634 boxes. It found the same solutions as the processor in every one of the 360,261 pieces. We do not use these searches in the proof, because they were not repeated completely on the processor. Moreover, in the searches with the first program the graphics card replaced very small numbers by 0, which our error analysis does not cover, and the version of the second program was not reviewed line by line.
+
+\paragraph{Tests of the bounds.} For the first program we compared the bounds of Section~\ref{sec:discard} for 8.4 million random rectangles with the largest value at sampled points, and we applied the tests to 1.27 million random boxes around the known solutions for $n=4,5,6,8,9$. No bound was too small and no solution was lost. In a separate series of tests 123 million rectangles were changed step by step in the direction of the worst case. Where the bound was positive, the largest true value found in this way was $0.999993$ of the bound. To see how sensitive such tests are, 24 errors were planted in the program. Of these, 21 were noticed and one was harmless. The other two were very small, for example a constant that was too small by one percent.
+
+For the second program we computed all bounds again in double precision and without margins. This was done for about a million boxes with five to ten bodies and several sets of multipliers for each box, which makes 3.75 million tests. The simple conditions were checked for 3.1 million boxes. No bound was too small, and less than $1.6$ percent of the margin in the main test was used up. All of 12 errors that were planted in this program were noticed. Furthermore, 268,075 small boxes were centred exactly at a known solution, which is where a gap between two halves would do harm, and the final routine lost none of these solutions. To test the vector instructions, 135 pieces of the search for ten bodies, two of them with solutions, and the whole search for five bodies were repeated without them. In the complete runs the array bounds checks for vector accesses are switched off. Therefore 332 pieces of the search for ten bodies, three of them with solutions, were repeated with these checks. The checks were also switched on when 17,756 pieces were computed again on 28 December 2026 (see Section~\ref{sec:trust}). All results were identical. Such tests support the proofs but cannot replace them.
+
+\paragraph{A count from topology.} The solutions are the critical points of the function $\frac12\sum_i\abs{x_i}^2+U$. Since $DF$ is invertible at every solution, they are nondegenerate, apart from the rotations. Morse theory, applied up to rotations, then gives
+\[ \sum_x(-1)^{\operatorname{ind}(x)}=(-1)^n(n-2)!, \]
+where $x$ runs over all solutions with numbered bodies up to rotation~\cite{F02,Mo15}. A configuration that is preserved by $k$ rotations, the identity included, contributes $n!/k$ such solutions, and twice as many if it has no mirror axis. With the data of Table~\ref{tab:list} the sum is $-5{,}040=-7!$, as it should be. Divided by $9!$ this is the value $-1/72$ mentioned above. With the data of Table~\ref{tab:list10} the sum is $40{,}320=8!$, again as it should be. For nine bodies this was already observed in~\cite{DZD22,F02}, and for ten bodies in~\cite{DZD22}. It does not prove completeness, because the contributions of missing configurations could cancel.
+
+\paragraph{Symmetric configurations.} The configurations with a mirror axis were also searched separately. For this the mirror axis is taken as the first coordinate axis. The unknowns are the bodies on the axis and one body of every symmetric pair, and there is one search for every possible number of bodies on the axis. The program uses the double precision routine of Section~\ref{sec:small} and an additional test for bodies that are close together. It made the complete search on the processor and gave exactly 39 configurations for $n=9$ and exactly 55 for $n=10$. This is a separate proof of these two numbers. Its details are in the notes that come with the code. The checking program compares them with the number of configurations with a mirror axis in the full search.
+
+\paragraph{Random starting points.} About a million runs of numerical root finding for $n=9$ and as many for $n=10$, started from random points and from points near the known configurations, found all 42 and all 67 configurations and no others.
+
+\paragraph{Other searches for nine bodies.} Two more complete searches were made on the graphics card, without repeating them on the processor. One used seven strips instead of eight, so that the boxes were different (2,390,175,174 boxes). The other one used an earlier version of the program with a weaker test (36,637,931,537 boxes). Both gave the same 42 configurations.
+
+\FloatBarrier
+\section{What the proof depends on}\label{sec:trust}
+
+For nine bodies the theorem has two proofs. The first one consists of Lemmas~\ref{lem:iu} to~\ref{lem:unique}, the error analysis in Appendix~\ref{app:rounding}, the first program, and one complete run of this program on the processor. The second one does not need Lemmas~\ref{lem:tidal} and~\ref{lem:interpolation}, and it needs Lemma~\ref{lem:edge} only for the proof of Lemma~\ref{lem:unique}. Instead it uses Lemmas~\ref{lem:hermite}, \ref{lem:cut} and~\ref{lem:end}, the error analysis in Appendix~\ref{app:second}, the second program, and one complete run of this program. For ten bodies we only have a proof of the second kind.
+
+This makes a difference. If there were an error in one of the two programs or in one of the statements that only this program uses, the result for nine bodies would still be proved by the other one. For ten bodies an error in the second program, in Lemmas~\ref{lem:hermite} to~\ref{lem:end} or in Appendix~\ref{app:second} could make the proof invalid. The searches on the graphics card speak against such an error, but they are not a proof. However, only one part of the result for ten bodies depends on the second program alone. That the 67 configurations exist and are different is shown by Lemma~\ref{lem:unique} and the comparison in Section~\ref{sec:isolate}, which the checking program carries out with 50 digits. That exactly 55 have a mirror axis is also proved by the separate search for symmetric configurations. What rests on the second program alone is the statement that there are not more than twelve without a mirror axis. The separate search is only described briefly in this paper. Without the notes that come with the code, the whole upper bound of 67 rests on the second program.
+
+The two programs share the results of Section~\ref{sec:bounds} except Lemma~\ref{lem:tidal}, and also Lemmas~\ref{lem:range}, \ref{lem:test}, \ref{lem:saddle}, \ref{lem:edge} and~\ref{lem:unique}, the argument at the beginning of Section~\ref{sec:isolate}, and the checking program, which verifies the bounds of Section~\ref{sec:bounds} and compares the solutions. A mistake in one of these would affect all results. All complete runs were made on the same computer, which has no error-correcting memory. None of them has been repeated on another computer so far. In the run for ten bodies, 17,756 pieces with $8.5$ percent of the boxes were computed on the processor for the first time, the others for the second time. These 17,756 pieces were computed once more on 28 December 2026, and all results were identical. So every piece was computed at least twice. Together with the checking program, each of the two programs has between 110 and 120 kilobytes of source code in Java and Python. They use no external packages. The proofs rely on correctly rounded floating point arithmetic as prescribed by the Java language, version 17. The second program also relies on the vector module of this version, which is still marked as experimental there. It uses an internal annotation of the Java virtual machine, and it is run with an option that switches off the array bounds checks for vector accesses. No part of the proofs has been verified with a proof assistant. At the time of writing they have not been reviewed by an expert in the field.
+
+\paragraph{Use of AI tools.} The lemmas, the programs and the text were largely written by AI systems (Claude by Anthropic, GPT by OpenAI and Gemini by Google), which also reviewed each other's work. The author set up and directed the project and is responsible for its content.
+
+\paragraph{Data and code.} The programs, the logs of the complete searches, and the coordinates of all configurations with errors below $10^{-19}$ are available at
+\begin{center}\url{https://github.com/Nijatzz/equal-mass-central-configurations}\end{center}
+(version v2.0).
+The checking program is \texttt{verify/check.py}. What is claimed is written in a small file, \texttt{out/candidate.json}. Such files for the three proofs are in the folder \texttt{out/claims}. If the environment variable \texttt{REPLAY\_SECONDS} is set to \texttt{1e9}, the program computes every box on the processor. In the first proof for nine bodies it takes the division into subtrees from the files of the graphics card runs, which are included.
+
+\appendix
+\section{Rounding errors of the first program}\label{app:rounding}
+
+This appendix contains the error analysis of the first program for the computations in single precision and, at the end, for those in double precision. The counts are for $n=9$.
+
+\paragraph{Conventions.} Let $u=2^{-24}$ and $E=128u=2^{-17}$. Every operation returns the exact result, rounded to the nearest single precision number. The relative error is at most $u$, unless the exact result is smaller than $2^{-126}$ in absolute value. In that case sums and differences are exact, and the other operations are wrong by at most $2^{-150}$. This is called underflow. Multiplication by a power of 2 is exact apart from underflow. An error of \emph{$k$ units} in a number $a$ is an error of at most $ku\abs a$. Table~\ref{tab:rounding} compares, for every step, the units that are needed with the margin that the program adds. Terms of higher order in $u$ are left out. They are smaller than $0.1$ units in every step, while every margin in the table exceeds the units that are needed by more than 90.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llrr}
+\toprule
+computed bound & units refer to & needed & margin\\
+\midrule
+ends of $D_p$ & the end itself & 2 & 128\\
+ends of $D_p$ after the cut by $\abs d^2\ge m_p$ & the end itself & 3 & 192\\
+bound for one coordinate from $\sum_ix_i=0$ & $S$ & 10 & 256\\
+range of one force, Lemma~\ref{lem:range} & the bound itself & 15 & 128\\
+sum of the forces on one body & $A$ & 8 & 128\\
+$\kappa$ from Lemma~\ref{lem:tidal} & $\kappa$ & 11 & 128\\
+$u_p$, values on an edge & $\abs\alpha\max\abs d^{-2}+\abs{\beta_1}\max\abs\xi$ & 19 & 128\\
+$u_p$, term with the second derivative & the term itself & 34 & 128\\
+$u_p$, circle & $e+\sqrt{m_p}\,\abs{\tilde a}$ & 13 & 128\\
+left side of~\eqref{eq:test} & $M$ & 15 & 128\\
+left side of~\eqref{eq:test} for a half of the box & $M$ & 60 & 256\\
+\bottomrule
+\end{tabular}
+\caption{Rounding errors and margins in units of $u=2^{-24}$. The quantities $S$, $A$, $\tilde a$, $e$ and $M$ are defined in the text.}\label{tab:rounding}
+\end{table}
+
+\paragraph{Size of the numbers.} All coordinates are smaller than 2.7 in absolute value, so $\abs d^2<60$ for all differences $d$. All lower bounds $m$ for squared distances are larger than $0.15$. Before the forces are bounded, every end of the box that is smaller than $10^{-10}$ in absolute value is moved outwards to 0 or to $\pm10^{-10}$. Then all ends are multiples of $2^{-57}$, so the nonzero ends of the rectangles $D_p$ in Lemma~\ref{lem:range} are at least $2^{-58}$ in absolute value, and the bounds for the forces do not underflow. After the box has been cut with these bounds and bisected once, all ends are multiples of $2^{-108}$, so the products of $E$ with sums and differences of ends do not underflow either. Before the next bisection the small ends are moved outwards again. In all other places an underflow is harmless, because its error is below $2^{-140}$. Either this error is added to a number larger than $0.001$, or it is covered by the unused part of the margin for $u_p$. This margin is always larger than $2^{-73}$, because the program adds $10^{-30}$ to $\abs\alpha^2$ and, on the circle, to $m_p\abs{\tilde a}^2$. It also enters the left side of~\eqref{eq:test} and covers the underflows there.
+
+\paragraph{The rectangles $D_p$.} An end of $D_p$ is the difference of two ends of the box. It is moved outwards by $E$ times its absolute value. For the cut by $\abs d^2\ge m$ let $\omega$ be the largest value of $\abs\eta$ on $D_p$, and let $\omega^2<m$. Then all $d\in D_p$ with $\abs d^2\ge m$ satisfy $\abs\xi\ge(m-\omega^2)^{1/2}$. The program replaces this number by $(1-E)((1-E)k)^{1/2}$, where $k$ is the computed value of $m-(1+E)\omega^2$. The factor $1+E$ covers the errors of $\omega^2$, so $k$ is at most one unit larger than $m-\omega^2$. With the two products and the root this makes 3 units, and the margin is $\frac32E$.
+
+\paragraph{Simple conditions.} Consider one of the two directions, and let $[a_i,b_i]$ be the interval of the box for body $i$ in this direction. Let $S=\sum_i\max(\abs{a_i},\abs{b_i})$. The sums of the $a_i$ and of the $b_i$ are computed with an error of 8 units of $S$. The bounds for one coordinate are the negatives of the sums over the other bodies, which takes two more operations, and they are moved outwards by $2ES$. For $\abs{x_i}\le R$ the program uses the bound $(1+E)\bigl((1+E)R^2-\eta^2\bigr)^{1/2}$ for $\abs{\xi_i}$, where $\eta$ is the smallest value of $\abs{\eta_i}$ in the box. The difference has an error of at most $4uR^2$, which is covered by $ER^2$. The errors of the root and of the last product are covered by the first factor $1+E$. The other bounds from $\abs{x_i}\le R$ are treated in the same way. The conditions (b) and (c) need no arithmetic. The ranges of the eight forces on a body are added with 7 units of $A$, where $A$ is the sum of the largest absolute values in these ranges. The sum is moved outwards by $EA$, which takes one more operation.
+
+\paragraph{Forces, Lemma~\ref{lem:range}.} The numbers $s_0$ and $s_1$ are squares and have an error of one unit. In case (i) there are only three more operations. In case (ii) the maximum of $g(\cdot,s_0)$ is attained at the point of the interval that is closest to $\sqrt{s_0/2}$. If $s_0<3m/4$, then $m-s_0>m/4$, and $q$ has an error of at most 3 units. If $s_0\ge3m/4$, then $q<\sqrt{s_0/2}$, and $q$ has no influence on this point. So $g$ is evaluated at a point with an error of at most 3 units. The derivative of $\log g$ with respect to $\log\xi$ lies between $-2$ and 1, and the one with respect to $\log s$ lies between $-\frac32$ and 0. This gives an error of $7.5$ units. The evaluation of $g$ costs 6 more, and adding the margin costs one. If the error of $q$ leads to the wrong one of the cases (i) and (ii), nothing is lost. The bound in case (i) is valid for every $\xi_1\ge0$. If the program takes case (ii) although $\xi_1\le q$, it evaluates $g(\cdot,s_0)$ at a point $\xi'\le\xi_1$ that differs from $\xi_1$ by at most 3 units, and $g(\xi',s_0)\ge\xi'm^{-3/2}$ because $\xi'^2+s_0\le m$. In case (iii) the total is $8.5$ units. In this case the cut of $D_p$ has ensured that $\xi_1^2+s_1>m/2$, so that no denominator is small.
+
+\paragraph{Lemma~\ref{lem:tidal}.} The lower bounds for the numbers $\rho_l^2$ are computed with factors $1\pm E$ that make them smaller, which covers the at most four operations. If one of them is below $0.01$, the lemma is not used. In $\kappa$ every term $\rho_l^{-3}$ costs 3 units, the additions cost 7, and a multiplication by $1+E$ follows. The program then computes an approximation $y$ of $\kappa^{-1/3}$. We computed $y$ for all 117,051,393 single precision numbers $\kappa$ between $0.5$ and 8,002. All of them satisfy $0.9985<\kappa y^3<0.9986$, so $y$ is smaller than $\kappa^{-1/3}$, as required. No larger $\kappa$ can occur, because $\kappa\le0.5+7\cdot0.01^{-3/2}$ up to rounding. The final bound is $(1-E)y^2$.
+
+\paragraph{The function $q^{-1/2}$.} The program obtains it with two correction steps from a first approximation, which is read off from the bit pattern of $q$. A factor 4 in $q$ only changes the exponents. So it is enough to test all single precision numbers in $[1,4)$. The largest error is $1.47$ units.
+
+\paragraph{Edges.} By symmetry we may assume that $\eta$ is fixed on the edge. As in the cut of $D_p$, the program computes a number $\gamma$ that is slightly smaller than $(m_p-\eta^2)^{1/2}$. Here the factor is $1-2E$, and 4 units are needed. The program uses the parts of the edge with $\abs\xi\ge\gamma$, or the whole edge if the computed value of $m_p-(1+E)\eta^2$ is at most $10^{-30}$. The first and the last point of the subdivision are exactly the ends of such a part, and neighbouring points are joined. So the part is covered, whatever the rounding errors of the points in between are. At one of these points the errors are as follows. The difference $\alpha=\lambda_i-\lambda_j$ and the scalar product $\alpha\cdot d$ cost 3 units of $\abs\alpha\abs d$, the factor $\abs d^{-3}$ costs $9.5$ units, and the product and the subtraction of $\beta_1\xi$ cost 2 more. This makes 15 units of $\abs\alpha\abs d^{-2}$ and one unit of $\abs{\beta_1\xi}$. Four more operations add the term with the second derivative, the margin, the constant $-\beta_2\eta$, and a separate margin $E\abs{\beta_2\eta}$ for this constant. The term with the second derivative is $\frac38w^2(1+v)\abs\alpha\abs d^{-4}$ for a piece of length $w$. The factors cost 3 units for $w^2$, 5 for $1+v$, 5 for $\abs\alpha$ and 13 for $\abs d^{-4}$. The products and additions cost 8 more. The program multiplies this term by $1+E$.
+
+\paragraph{The circle.} The circle is left out only if the computed minimum of $\abs d^2$ on $D_p$, multiplied by $1-E$, is at least $m_p$. Otherwise let $a=m_p^{-3/2}\alpha-\beta$, and let $\tilde a$ be the computed value of $a$. For $k=1,2$ we have $\abs{\tilde a_k-a_k}\le9.5u\,e_k$, where $e_k=m_p^{-3/2}\abs{\alpha_k}+\abs{\beta_k}$. Let $e=\sum_ke_k\max\abs{d_k}$, with the maximum over all $d\in D_p$. For every $d\in D_p$ with $\abs d^2=m_p$ this gives \[ a\cdot d\le\min\bigl(\sqrt{m_p}\,\abs{\tilde a},\ \max_{D_p}\tilde a\cdot d\bigr)+9.5ue. \] The two terms in the minimum are computed with errors of at most 5 units of $\sqrt{m_p}\,\abs{\tilde a}$ and 2 units of $e$. Then $E(e+\sqrt{m_p}\,\abs{\tilde a})$ is added, which costs one more unit.
+
+\paragraph{The main test.} The numbers $\lambda_i$, $\beta_p$ and $c$ in Lemma~\ref{lem:test} are the single precision numbers that the program has stored. It limits the $\lambda_i$ to 1 and the $\beta_p$ to $10^6$ in absolute value, so that no number becomes too large. The half side lengths $h_v$ are rounded up. We write the test~\eqref{eq:test} in coordinates, with $v$ for the $2n$ coordinates of the bodies and $k=1,2$ for the two directions, and put
+\[ M=\sum_v\abs{\lambda_v}(\abs{c_v}+h_v)+\sum_{p=(i,j)}\Bigl(\abs{u_p}+\sum_{k}\abs{\beta_{p,k}}(\abs{c_{i,k}-c_{j,k}}+h_{i,k}+h_{j,k})\Bigr). \]
+The three sums in~\eqref{eq:test} are computed in the form of a tree. In the two sums over $v$ every term passes through 5 additions, in the sum over $p$ through at most 9. Every $g_v$ is a sum of 9 numbers, which takes 8 additions. With the product, the 5 additions and the last subtraction this makes 15 units for the terms $h_v\abs{g_v}$. A bound $u_p$ passes through at most 12 operations, and the term $\beta_p\cdot(c_i-c_j)$ in it costs 3 more units, which again makes 15. All other terms need fewer. The program discards the box only if the computed left side of~\eqref{eq:test} is larger than $EM$.
+
+For a half of the box the bounds $u_p$ of eight pairs are replaced by bounds $u_p'\le u_p$. Let $\Delta$ be the sum of the differences $u_p-u_p'$. If the half contains a solution, the exact left side of~\eqref{eq:test} for the half is not positive. The half lies in the box, so the last sum in~\eqref{eq:test} is at least $-\sum_vh_v\abs{g_v}$. This gives $\Delta\le\abs{\sum_v\lambda_vc_v}+\sum_p\abs{u_p}+\sum_vh_v\abs{g_v}\le M$. So all terms together are of size at most $3M$, and their errors add up to at most 60 units of $M$. The program discards the half only if the computed value is larger than $2EM$.
+
+\paragraph{Double precision.} The routine for small boxes works with the unit roundoff $2^{-53}$ and the margin $2^{-46}$, which again makes 128 units. The simple conditions and the ranges of the forces are treated as above. For the linear functions $\ell_1$, $\ell_2$ the error bounds $\varepsilon_1$, $\varepsilon_2$ are increased by 512 units of the sum of the absolute values of all terms that belong to the pair. Fewer than 20 of them are needed. The bounds for the second derivatives contain differences of squares, which get a margin of 128 units for 4 operations. The bounds are then multiplied by $1+2^{-42}$, a margin of 2,048 units for fewer than 20 operations. In the test, every equation gets an additional margin of 1,024 units, of which fewer than 80 are needed. The sum of all error bounds has 90 terms, and the sum over the coordinates has 17. Both are multiplied by $1+2^{-46}$, and fewer than 100 of these 128 units are needed. When a side of the box is shortened, the new ends are moved outwards by $2^{-46}$ times the sum of the absolute values of all terms, which covers the at most 5 operations. The test of Lemma~\ref{lem:unique} is repeated with 50 digits, so the rounding errors of its double precision version cannot lead to a wrong conclusion.
+
+\paragraph{Measured errors.} The counts above are upper bounds. For comparison we evaluated the same formulas in double precision for 48 million random inputs and for more than five million boxes of the search. The largest errors were $6.6$ units for the forces, $10.8$ units for the edges, and $3.4$ units for the left side of~\eqref{eq:test} with given bounds $u_p$. For the edges the units refer to the sum of the two quantities in Table~\ref{tab:rounding}. For the circle we compared with the true maximum of $a\cdot d$ on the arcs inside $D_p$, which exist for 34 million of the inputs. The largest part of the margin that was used up is $3.3$ units.
+
+\section{Rounding errors of the second program}\label{app:second}
+
+The conventions are those of Appendix~\ref{app:rounding}, with $u=2^{-24}$ and $E=128u=2^{-17}$. The counts hold for $n\le10$. All coordinates are at most $3.2$ in absolute value, which the program verifies, so all differences are at most $6.4$. Most margins of this program are absolute numbers and not relative ones. In the simple conditions every margin is at least $2^{-21}$, and the main test contains the constant $10^{-6}$, so underflows are harmless. Table~\ref{tab:rounding2} compares the needed units with the margins.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llrr}
+\toprule
+computed bound & units refer to & needed & margin\\
+\midrule
+ends of $D_p$ & $2^{-22}$ & 2 & 4\\
+$m-\omega^2$ in the cut of $D_p$ by $\abs d^2\ge m$ & $2^{-25}$ & 3 & 64\\
+$R^2-\eta_i^2$ and $R^2-\xi_i^2$ & $2^{-21}$ & 4 & 16\\
+bounds for one coordinate from $\abs{x_i}\le R$ & $2^{-22}$ & 1 & 16\\
+bound for one coordinate from $\sum_ix_i=0$ & $2^{-20}$ & 11 & 32\\
+sum of the forces on one body & $u(1+A)$ & 25 & 64\\
+$u_p$, points on the edges, first term & $u\abs\alpha\rho^{-2}$ & 63 & 204\\
+$u_p$, points on the edges, second term & $u\abs\alpha\sigma^{-2}$ & 6 & 128\\
+$u_p$, circle & $u(m^{-3/2}\abs\alpha+\abs{\beta_1}+\abs{\beta_2})$ & 46 & 256\\
+left side of~\eqref{eq:test}, terms with $\lambda$ & $u$ times these terms & 61 & 128\\
+left side of~\eqref{eq:test}, terms with $u_p$ & $u$ times these terms & 50 & 128\\
+left side of~\eqref{eq:test}, terms $h_v\abs{g_v}$ & $u$ times these terms & 44 & 128\\
+left side of~\eqref{eq:test}, terms with $\beta$ & $u(\abs{\beta_1}+\abs{\beta_2})$ & 330 & 512\\
+$g_v$ in Lemma~\ref{lem:cut} & $u(\abs{\lambda_v}+\sum\abs\beta)$ & 9 & 32\\
+\bottomrule
+\end{tabular}
+\caption{Rounding errors and margins of the second program in single precision. The quantities $A$, $\rho$ and $\sigma$ are defined in the text, and $\omega$ is the largest value of $\abs\eta$ on $D_p$.}\label{tab:rounding2}
+\end{table}
+
+\paragraph{Simple conditions.} An operation with a result between 4 and 8 loses at most $2^{-22}$. An end of $D_p$ needs one difference and the addition of the margin $2^{-20}$. When a cut of $D_p$ is carried over to the coordinates, the count is the same, because a new end matters only if it lies inside the old interval. For $\abs{x_i}\le R$ the difference $R^2-\eta_i^2$ needs four operations on numbers below 16 and gets the margin $2^{-17}$ under the root. The root and the next addition lose $2^{-22}$, and the margin is $2^{-18}$. The same condition gives a lower bound for $R$, which has an error of at most $14u$ and gets the margin $2^{-18}=64u$. The sums of the coordinates are smaller than 32, because $\Rmax<2.9$ for $n\le10$. A bound for one coordinate from $\sum_ix_i=0$ needs 11 operations, which lose at most $2^{-20}$ each, and the margin is $2^{-15}$. The conditions (b) and (c) need no arithmetic. In the cut by $\abs d^2\ge m$ the number under the root is reduced by $2^{-19}$ and the root by $2^{-18}$, which is much more than the error of the root. If the largest value of $\abs d^2$ on $D_p$ is smaller than $m$, the box is discarded. This value has an error of 4 units, and the program requires a difference of 64. The half side lengths $h_v$ have an error of at most $2^{-22}$ and are increased by $2^{-21}$.
+
+\paragraph{Forces, Lemma~\ref{lem:range}.} All errors are relative, except that of the difference $m-s_0$. If $s_0>\frac23m$, then $q<\sqrt{s_0/2}$, and $q$ has no influence. Otherwise $m-s_0\ge\frac13m$, and this difference has an error of less than 3 units. So $g$ is evaluated at a point with an error of less than 3 units, and as in Appendix~\ref{app:rounding} the value has an error of less than 15 units. The case $\xi_1<0$ and a wrong choice between the cases (i) and (ii) are treated as there. The sum of the nine forces costs less than 10 units of $A$, where $A$ is the sum of the largest absolute values of the forces. The margin is $64u(1+A)$.
+
+\paragraph{Points on the edges.} An edge meets the circle at $\pm(m-\eta^2)^{1/2}$. The program subtracts $2^{-21}=8u$ under the root, and its errors are below $4u$. So the parts of the edges are never too short. Their ends are the first and the last break points, and neighbouring pieces share a break point. So the pieces cover each part, whatever the rounding errors of the break points in between are.
+
+Let $c_p=c_i-c_j$ for a pair $p=(i,j)$. To lose fewer digits, the program works with $d(\xi_k)-c_p$ and with $E_k-\varphi_p$, where $\varphi_p$ is a stored vector close to $f(c_p)$, and it adds the terms $(\lambda_i-\lambda_j)\cdot\varphi_p$ to the first sum in~\eqref{eq:test}. This changes nothing in exact arithmetic. For a piece with $w\le\rho$ we have $r_s^2\le3W_1$ and $w\abs s\le3W_1$, and the same for $W_2$. This gives an error of at most 16 units for $1/W_1$, of at most $221u$ for a coordinate of $d(\xi_k)-c_p$, and of at most $55u\rho^{-2}$ for the vector $E_k$. At the ends of an edge part the error of $E_k=f(d)$ is at most $17u\abs d^{-2}$. The products with $\alpha$ and $\beta$ cost 4 more units. Let $\sigma^2=\max(m,\abs{c_p}^2)$. The errors that contain $\alpha$ add up to at most $63u\abs\alpha\rho^{-2}+6u\abs\alpha\sigma^{-2}$, and the program adds at least $204u\abs\alpha\rho^{-2}+128u\abs\alpha\sigma^{-2}$. If $D_p$ is not near the circle, the first of these terms is computed as $256u\abs\alpha$ times the largest value of $\abs d^{-2}$ at the break points. If $s<0<t$ and $w\le\rho$, one end of the piece satisfies $\abs d^2\le\rho^2+\frac14w^2\le\frac54\rho^2$, and $\frac45\cdot256>204$. Otherwise the term is $256u\abs\alpha/m$, which is also large enough. The errors that contain $\beta$ are covered later by the margin of the main test. The constant $10/384=0.02604\ldots$ is replaced by $0.02606$, which covers the errors of the remainder. The computed value of $\abs\alpha$ has an error of 4 units and is increased by 16.
+
+If a piece is longer than $\rho$, the term $10^{30}\abs\alpha$ takes the place of the remainder. What it has to cover is at most $16\abs\alpha$, also if an end of the edge part lies slightly inside the circle, because $\frac1m+\frac1{m-2^{-20}}<16$. So it is large enough, unless the computed value of $\abs\alpha$ is 0. In that case $\abs\alpha<2^{-74}$, and the constant $10^{-6}$ in the main test is large enough.
+
+\paragraph{The circle.} The circle is left out only if the computed minimum of $\abs d^2$ on $D_p$ is larger than $1.001m$. This minimum has an error of only a few units. Let $\gamma=m^{-3/2}\alpha-\beta$ and $e=m^{-3/2}\abs\alpha+\abs{\beta_1}+\abs{\beta_2}$. The computed $\gamma$ has an error of at most $7.1ue$. If $\abs\gamma\le2^{-11}e$, the value $\sqrt m\,\abs\gamma$ is used in any case. Otherwise the direction of $\gamma$ is known up to $2^{-10}$, and the value is used if the point $\sqrt m\,\gamma/\abs\gamma$ has a distance of at most $2^{-8}$ from $D_p$ in every coordinate. The program divides by $\abs\gamma+10^{-20}$, which gives a wrong direction if $\abs\gamma$ is smaller than about $10^{-16}$. An arc can then be missed only if $e<2^{11}\cdot10^{-16}$. In this case all values of the function differ by less than $20e<10^{-11}$, and for all 45 pairs together this is covered by the constant $10^{-6}$ in the main test. The value itself has an error of at most $46ue$ and gets the margin $256ue$.
+
+\paragraph{The main test.} The program discards a box only if the computed left side of~\eqref{eq:test} is larger than $10^{-6}+EM$, where $M$ is the sum of the absolute values of all terms and contains $\abs{\beta_{p,1}}+\abs{\beta_{p,2}}$ with the factor 4. The needed units are those in Table~\ref{tab:rounding2}. The multipliers are limited to $10^6$ in absolute value, so $\abs\alpha\le2\sqrt2\cdot10^6$ for all pairs. As $45\cdot10^{30}\cdot2.9\cdot10^6<3.4\cdot10^{38}$, there is no overflow. A box that is still open can have an empty rectangle $D_p$. It contains no solution, so every answer is correct for it. Its numbers can become infinite or undefined, but this has no influence on the other seven boxes that are treated at the same time.
+
+\paragraph{Cuts, Lemma~\ref{lem:cut}.} The computed value of $\abs{g_v}$ is reduced by $32u(\abs{\lambda_v}+\sum\abs\beta)$, where the sum contains the components of all $\beta_p$ that belong to the coordinate $v$. The quotient has an error of 3 units and is increased by 16 units and by $2^{-20}$. If the sign of $g_v$ is doubtful, the program divides by $10^{-20}$ instead. If the box contains a solution, the computed value of $S$ is at most $-10^{-6}$, so the bound lies outside the box and has no effect. If the computed value is larger, the box contains no solution, and every cut is correct.
+
+\paragraph{Double precision.} Here the unit roundoff is $2^{-53}$ and the margin $2^{-46}$ is again 128 units. The components of $F(c)$ have an error of at most 20 units of the sum of the absolute values of their terms, and the margin is 128. A row of $J$ has an error of less than 58 units of $1+\sum_j4r_{ij}^{-3}$. The margin for each entry of $J$ is 128 of these units, and it is doubled for the product $JQ$, which costs less than 43 more. The products with $y$ need 20 additions and get 128 units of the sum of the absolute values. The second derivatives have an error of less than 300 units of $\abs{\pi_p}^{-4}$, and the margin is 5,120. The quadratic form needs less than 480 units and gets the same margin. The program verifies that the entries of $Q^{T}Q-1$ are smaller than $10^{-13}$. In the original box $\abs{t_k}\le0.22$, so this changes the $t_k$ by less than $19\cdot0.22\cdot10^{-13}<5\cdot10^{-13}$. The first slanted box contains the original box, because its $T_k$ are increased by $10^{-12}$. When the centre of a slanted box is moved, rounding changes every $t_k$ by less than $2.1\cdot10^{-15}$. This happens at most 19 times in a step based on Lemma~\ref{lem:end} and at most 361 times when the box is cut down to the original one. Both times all $T_k$ are increased by $10^{-12}$, which is larger than $361\cdot2.1\cdot10^{-15}$. This also covers the gap that rounding can open between the two halves of a slanted box, because each half is enlarged in this way before Lemma~\ref{lem:end} is applied to it. The only step before that is the comparison with the cubes found earlier, which has its own margin of $10^{-13}$. When the box is cut down to the original one, every bound has an error of less than $5\cdot10^{-15}$. The program adds $10^{-14}$ and, after a division by an entry of $Q$ of absolute value at least $0.05$, another $10^{-12}$. The test of Lemma~\ref{lem:unique} is repeated with 50 digits by the checking program.
+
+\paragraph{Measured errors.} In the 3.75 million tests that are mentioned in Section~\ref{sec:checks}, with 553 million points on edges, the errors were smaller than $9.1u$ for the coordinates of the points, $6.8u\rho^{-2}$ for the vectors $E_k$ and $4.4$ units for the sums in the main test.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{A96} A. Albouy, The symmetric central configurations of four equal masses, in: Hamiltonian Dynamics and Celestial Mechanics, Contemp. Math. 198, Amer. Math. Soc., 1996, 131--135.
+\bibitem{AK12} A. Albouy and V. Kaloshin, Finiteness of central configurations of five bodies in the plane, Ann. of Math. 176 (2012), 535--588.
+\bibitem{CT26} Z. Chen and Z. Tong, Finiteness of planar central configurations of five bodies for all positive masses: On Smale's sixth problem, arXiv:2610.16107 (2026).
+\bibitem{DZD22} A. Doicu, L. Zhao and A. Doicu, A stochastic optimization algorithm for analyzing planar central and balanced configurations in the $n$-body problem, Celest. Mech. Dyn. Astron. 134 (2022), article 29. arXiv:2010.15358.
+\bibitem{F02} D. L. Ferrario, Central configurations, symmetries and fixed points, arXiv:math/0204198 (2002).
+\bibitem{HM06} M. Hampton and R. Moeckel, Finiteness of relative equilibria of the four-body problem, Invent. Math. 163 (2006), 289--312.
+\bibitem{Kr69} R. Krawczyk, Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken, Computing 4 (1969), 187--201.
+\bibitem{LS09} T.-L. Lee and M. Santoprete, Central configurations of the five-body problem with equal masses, Celest. Mech. Dyn. Astron. 104 (2009), 369--381.
+\bibitem{LL26} K. Liu and Y. Liu, Finiteness of planar central configurations of five bodies with positive masses, arXiv:2610.28168 (2026).
+\bibitem{MZ19} M. Moczurad and P. Zgliczy\'nski, Central configurations in planar $n$-body problem with equal masses for $n=5,6,7$, Celest. Mech. Dyn. Astron. 131 (2019), article 46. arXiv:1812.07279.
+\bibitem{Mo15} R. Moeckel, Central configurations, in: Central Configurations, Periodic Orbits, and Hamiltonian Systems, Adv. Courses Math. CRM Barcelona, Birkh\"auser, Basel, 2015, 105--167.
+\bibitem{Mo10} F. R. Moulton, The straight line solutions of the problem of $n$ bodies, Ann. of Math. 12 (1910), 1--17.
+\bibitem{Mo26} moussan, Physics review of the census for eight equal masses, issue 362315 of the GitHub repository lefttosolve2/open-math-agents, 25 December 2026, \url{https://github.com/lefttosolve2/open-math-agents/issues/362315}.
+\bibitem{Sm98} S. Smale, Mathematical problems for the next century, Math. Intelligencer 20 (1998), no. 2, 7--15.
+\bibitem{To26} T. S. Tomar, Smale's sixth problem for five bodies in the plane, with a proof formalized in Lean, arXiv:2610.13100 (2026).
+\bibitem{VO26} E. Van Outryve, An exhaustive search for planar central configurations of eight equal masses, preprint, GitHub, version e521d31 of 14 December 2026, \url{https://github.com/Neverbornex/eight-body-minimum-width}.
+\bibitem{ZA26} zero-aska, Existence certificates for 8, 9 and 10 equal masses, pull request 16 of the GitHub repository Foundation-0/relative-equilibria, version d1fb6e7 of 15 November 2026, \url{https://github.com/Foundation-0/relative-equilibria/pull/16}.
+\end{thebibliography}
+
+\end{document}

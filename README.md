@@ -11,23 +11,23 @@ All of them were known from numerical work. New are the computer-assisted proofs
 
 **How sure is this?**
 
-* The complete check for nine bodies passed on 25 December 2026, the one for ten bodies on 27 December 2026.
+* The complete check for nine bodies passed on 25 December 2026 with the first program and on 28 December 2026 with the second one. The complete check for ten bodies passed on 27 December 2026.
 * For nine bodies two separately written programs made the complete search on an ordinary processor, and both give the same list. They share some lemmas and the final comparison of the solutions.
-* For ten bodies only the second program made the complete search on an ordinary processor. The first program found the same 67 configurations in three searches on a graphics card, but only a small part of these was computed again on the processor.
+* For ten bodies only the second program made the complete search on an ordinary processor. The first program found the same 67 configurations in three searches on a graphics card, but only a small part of these was computed again on the processor. That exactly 55 of the 67 have a mirror axis is also proved by a separate search. So what rests on the second program alone is that there are not more than twelve without a mirror axis.
 * No expert in the field has reviewed the proofs yet. The lemmas, the programs and the texts were largely written by AI systems (Claude, GPT and Gemini), which also reviewed each other's work.
 
-**Paper.** [`paper/nine_bodies.pdf`](paper/nine_bodies.pdf) treats nine bodies (version v1.0 of this repository). A paper on nine and ten bodies is being written. Until then the proof for ten bodies is in `notes/`: the search and its lemmas in `notes/cci_proof.md`, the other lemmas in the files named there.
+**Paper.** [`paper/nine_and_ten_bodies.pdf`](paper/nine_and_ten_bodies.pdf) contains both proofs. It replaces the paper on nine bodies alone, which is in version v1.0 of this repository.
 
 ## Repeat the check
 
-Needed: Python 3.12 (standard library only) and a JDK 17 with `java` and `javac` on the path. Everything was run on Windows 11; other systems were not tried.
+Needed: Python 3.12 (standard library only) and a JDK 17 with `java` and `javac` on the path. Everything was run on Windows 11; other systems were not tried. The environment variables `CLASSPATH`, `JAVA_TOOL_OPTIONS` and `JDK_JAVA_OPTIONS` should not be set.
 
 `python verify/check.py` checks the claim in `out/candidate.json`. The folder `out/claims/` has three claims. Copy one of them to `out/candidate.json`:
 
 | claim | search | complete check on a Ryzen 5 3600 |
 |---|---|---|
 | `nine.json` (this is `out/candidate.json` now) | nine bodies, first program | about ten hours with ten threads |
-| `nine_second_program.json` | nine bodies, second program | about 70 minutes with 12 threads |
+| `nine_second_program.json` | nine bodies, second program | 47 minutes with 8 threads |
 | `ten.json` | ten bodies, second program | about 12 hours with 12 threads |
 
 | command | what it does |
@@ -62,13 +62,15 @@ The ledgers contain a hash of the compiled classes. With another compiler versio
 
 | path | content |
 |---|---|
-| `paper/` | the paper on nine bodies, its source, and `make_tables.py`, which makes Table 2 and Figure 1 (needs numpy) |
+| `paper/` | the paper, its source, and `make_tables.py`, which makes Tables 3 and 4 and both figures (needs numpy) |
 | `verify/` | the checker. `check.py` is the main program, `core.inc` and `shell.java` are the search of the first program in single precision, `CC.java` finishes its small boxes in double precision, `Cci.java` is the second program |
 | `problem.md`, `notes/` | working notes with the lemmas and the rounding analysis, in the numbering that the code uses |
 | `out/candidate.json`, `out/claims/` | the claims that `check.py` checks |
 | `out/gpu/list_n9.json`, `list_n10.json` | coordinates of the 42 and the 67 configurations |
 | `out/gpu/verify_n9_complete.log` | log of the complete check for nine bodies, first program |
 | `out/independent/verify_n10_complete.log` | log of the complete check for ten bodies, second program |
+| `out/independent/verify_n9_complete.log` | log of the complete check for nine bodies, second program, run from a fresh download of this repository |
+| `out/independent/second_run_n10.log` | log of a second run of the 17,756 pieces for ten bodies that had been computed only once, with the array bounds checks switched on. All lines are the same as in `ledgers/n10.ledger` |
 | `out/independent/ledgers/` | the searches of the second program for five to ten bodies |
 | `out/gpu/runs/n9_kernel2/` | the two searches on the graphics card that the check for nine bodies starts from |
 | `out/gpu/verify_n8.log`, `out/gpu/tree_n5_n7.log` | the first program for five to eight bodies |
@@ -97,13 +99,14 @@ The raw data of the other complete searches on the graphics card are not include
 | Lemma 10 | text after Lemma 11 |
 | Lemma 11 | Lemma 6 |
 | Lemma 12 | Lemma 7 |
-
-Lemmas 16 to 18 in `notes/cci_proof.md` belong to the second program.
+| Lemmas 13, 14, 15 | Lemmas 16, 17, 18 in `notes/cci_proof.md` (second program) |
+| Appendix A | `notes/gpu2_proof.md` |
+| Appendix B | `notes/cci_proof.md` |
 
 Names in the notes such as Astra, Neon, Skeptic or Referee are the AI systems and the roles they had.
 
 ## Licence
 
-Code, notes and data are under the MIT licence (`LICENSE`). The paper itself (`nine_bodies.tex`, `nine_bodies.pdf`, `table.tex` and `shapes.tex` in `paper/`) is not covered by it.
+Code, notes and data are under the MIT licence (`LICENSE`). The paper itself (the `.tex` and `.pdf` files in `paper/`) is not covered by it.
 
 If you use this work, please cite the paper.

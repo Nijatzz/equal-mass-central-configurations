@@ -1,0 +1,55 @@
+Mon Dec 28 11:21:09 FLEST 2026
+WARNING: Using incubator modules: jdk.incubator.vector
+Mon Dec 28 11:21:30 EET 2026  360261 pieces, 360261 in this part, 342505 already done
+Mon Dec 28 11:22:32 EET 2026  344029 of 360261 pieces, 9526334 boxes in this run, 153226 per second
+Mon Dec 28 11:23:32 EET 2026  344644 of 360261 pieces, 18834343 boxes in this run, 153992 per second
+Mon Dec 28 11:24:34 EET 2026  345177 of 360261 pieces, 25498012 boxes in this run, 138685 per second
+Mon Dec 28 11:25:34 EET 2026  345567 of 360261 pieces, 33502226 boxes in this run, 137380 per second
+Mon Dec 28 11:26:35 EET 2026  346107 of 360261 pieces, 41543366 boxes in this run, 136437 per second
+Mon Dec 28 11:27:35 EET 2026  346966 of 360261 pieces, 62176615 boxes in this run, 170580 per second
+Mon Dec 28 11:28:37 EET 2026  347477 of 360261 pieces, 71355358 boxes in this run, 167184 per second
+Mon Dec 28 11:29:38 EET 2026  347901 of 360261 pieces, 76505434 boxes in this run, 156944 per second
+Mon Dec 28 11:30:38 EET 2026  348339 of 360261 pieces, 87867026 boxes in this run, 160495 per second
+Mon Dec 28 11:31:38 EET 2026  348793 of 360261 pieces, 98156572 boxes in this run, 161575 per second
+Mon Dec 28 11:32:38 EET 2026  349392 of 360261 pieces, 105035937 boxes in this run, 157258 per second
+Mon Dec 28 11:33:39 EET 2026  350038 of 360261 pieces, 113555093 boxes in this run, 155816 per second
+Mon Dec 28 11:34:39 EET 2026  350455 of 360261 pieces, 126213884 boxes in this run, 159996 per second
+Mon Dec 28 11:35:41 EET 2026  351022 of 360261 pieces, 131239485 boxes in this run, 154152 per second
+Mon Dec 28 11:36:42 EET 2026  351298 of 360261 pieces, 138490067 boxes in this run, 151953 per second
+Mon Dec 28 11:37:44 EET 2026  351661 of 360261 pieces, 143127776 boxes in this run, 146960 per second
+Mon Dec 28 11:38:44 EET 2026  351919 of 360261 pieces, 145574034 boxes in this run, 140787 per second
+Mon Dec 28 11:39:50 EET 2026  351994 of 360261 pieces, 147103777 boxes in this run, 133740 per second
+Mon Dec 28 11:40:50 EET 2026  352356 of 360261 pieces, 159608189 boxes in this run, 137591 per second
+Mon Dec 28 11:41:52 EET 2026  352692 of 360261 pieces, 161817867 boxes in this run, 132400 per second
+Mon Dec 28 11:42:52 EET 2026  352852 of 360261 pieces, 164244969 boxes in this run, 128080 per second
+Mon Dec 28 11:44:04 EET 2026  353097 of 360261 pieces, 178834652 boxes in this run, 132114 per second
+Mon Dec 28 11:45:08 EET 2026  353488 of 360261 pieces, 200690721 boxes in this run, 141574 per second
+Mon Dec 28 11:46:11 EET 2026  353652 of 360261 pieces, 206702337 boxes in this run, 139537 per second
+Mon Dec 28 11:47:19 EET 2026  353978 of 360261 pieces, 225314319 boxes in this run, 145423 per second
+Mon Dec 28 11:48:22 EET 2026  354375 of 360261 pieces, 229684404 boxes in this run, 142448 per second
+Mon Dec 28 11:49:23 EET 2026  354589 of 360261 pieces, 236541664 boxes in this run, 141422 per second
+Mon Dec 28 11:50:24 EET 2026  355391 of 360261 pieces, 243809092 boxes in this run, 140649 per second
+Mon Dec 28 11:51:26 EET 2026  355690 of 360261 pieces, 248124761 boxes in this run, 138126 per second
+Mon Dec 28 11:52:27 EET 2026  356086 of 360261 pieces, 253679213 boxes in this run, 136603 per second
+Mon Dec 28 11:53:27 EET 2026  356455 of 360261 pieces, 263860352 boxes in this run, 137637 per second
+Mon Dec 28 11:54:27 EET 2026  356775 of 360261 pieces, 268906374 boxes in this run, 136008 per second
+Mon Dec 28 11:55:27 EET 2026  357229 of 360261 pieces, 271623506 boxes in this run, 133317 per second
+Mon Dec 28 11:56:27 EET 2026  357603 of 360261 pieces, 275667324 boxes in this run, 131431 per second
+Mon Dec 28 11:57:29 EET 2026  358078 of 360261 pieces, 278557465 boxes in this run, 129042 per second
+Mon Dec 28 11:58:29 EET 2026  358456 of 360261 pieces, 286939249 boxes in this run, 129305 per second
+Mon Dec 28 11:59:31 EET 2026  358779 of 360261 pieces, 320213044 boxes in this run, 140409 per second
+Mon Dec 28 12:00:31 EET 2026  359232 of 360261 pieces, 329284679 boxes in this run, 140684 per second
+Mon Dec 28 12:01:31 EET 2026  359493 of 360261 pieces, 352146184 boxes in this run, 146641 per second
+Mon Dec 28 12:02:35 EET 2026  359599 of 360261 pieces, 353554706 boxes in this run, 143429 per second
+Mon Dec 28 12:03:35 EET 2026  359801 of 360261 pieces, 442226282 boxes in this run, 175134 per second
+Mon Dec 28 12:04:38 EET 2026  360119 of 360261 pieces, 451474808 boxes in this run, 174472 per second
+Mon Dec 28 12:05:52 EET 2026  360254 of 360261 pieces, 455802937 boxes in this run, 171217 per second
+Mon Dec 28 12:10:40 EET 2026  360256 of 360261 pieces, 484347619 boxes in this run, 164186 per second
+Mon Dec 28 12:14:04 EET 2026  360257 of 360261 pieces, 526337248 boxes in this run, 166895 per second
+Mon Dec 28 12:19:40 EET 2026  360258 of 360261 pieces, 550422455 boxes in this run, 157719 per second
+Mon Dec 28 12:25:33 EET 2026  360259 of 360261 pieces, 579877552 boxes in this run, 150882 per second
+Mon Dec 28 12:35:48 EET 2026  360260 of 360261 pieces, 624046459 boxes in this run, 139982 per second
+Mon Dec 28 12:59:15 EET 2026  360261 of 360261 pieces, 701209352 boxes in this run, 119551 per second
+Mon Dec 28 12:59:15 EET 2026  360261 of 360261 pieces done; this run: 701209352 boxes in 5865.3 s with 11 threads
+17,756 pieces a second time: all lines the same 360262 360262
+Mon Dec 28 12:59:16 FLEST 2026

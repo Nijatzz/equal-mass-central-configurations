@@ -1,0 +1,57 @@
+Mon Dec 28 10:34:21 FLEST 2026
+d61dc469d492f1f8c251a17767e0c0666a3f0c09
+caac72fbde94826e2ac4097889ffe349aa5f18ec32a3d61062d373adc96b440d *verify/CC.java
+e9b42a5f391e82b08d51cb19224b996f8894f9f46a8a438b94ff3789b73fb541 *verify/Cci.java
+3fed3a38b3d37a8eed42e28cde6b8ac4750215dd2a2ae45c750567a13ba2fe79 *verify/check.py
+0ad33b956546f7b29813a4cb7f48b48f181f87eeb8357a031da1ef18e817d54b *verify/core.inc
+32d4daf317b6b7cdf490449dde35b362313db0ff29e661d9b8f4e8189517c70a *verify/shell.java
+8a35b76c72647a30fa7b57bb4fa2eee1de08c806f6e1817d1ce62d384c313d42 *out/candidate.json
+7bd4ddf5b1ae94a28d33a41058e8a2ac64bdbc78796f149b725eea24af024828 *out/independent/ledgers/n9.ledger
+  43,560 pieces, 500,597,729 boxes with those above the pieces, 54 solution cubes
+  Mon Dec 28 10:35:34 EET 2026  1708 of 43560 pieces, 10590334 boxes in this run, 176473 per second
+  Mon Dec 28 11:05:54 EET 2026  29722 of 43560 pieces, 335915816 boxes in this run, 178707 per second
+  43,560 of the 43,560 pieces were computed again
+    sum 1/r = 19.4684389980  R = 1.7413184175  mirror axis
+    sum 1/r = 19.4684836516  R = 1.7358707051  mirror axis
+    sum 1/r = 19.4976776574  R = 1.5611565287  mirror axis
+    sum 1/r = 19.5026361713  R = 1.7423082330  mirror axis
+    sum 1/r = 19.5549583370  R = 1.7478915845  mirror axis
+    sum 1/r = 19.5552906860  R = 1.7487758041  mirror axis
+    sum 1/r = 19.5553765936  R = 1.7279792495  mirror axis
+    sum 1/r = 19.5822558082  R = 1.8306177678  mirror axis
+    sum 1/r = 19.5822795512  R = 1.8231982294  mirror axis
+    sum 1/r = 19.5970753872  R = 1.8133902996  mirror axis
+    sum 1/r = 19.6809691431  R = 1.9130417659  mirror axis
+    sum 1/r = 19.6923678237  R = 1.8410557703  mirror axis
+    sum 1/r = 19.7003190577  R = 1.8361604984  mirror axis
+    sum 1/r = 19.7773916947  R = 1.9741367940  mirror axis
+    sum 1/r = 19.8022889789  R = 1.8818525788  mirror axis
+    sum 1/r = 19.8579898145  R = 1.9588085009  mirror axis
+    sum 1/r = 19.8876698824  R = 1.9161220354  mirror axis
+    sum 1/r = 19.8929156798  R = 1.9216167826  mirror axis
+    sum 1/r = 19.8936582199  R = 1.9619246435  mirror axis
+    sum 1/r = 19.9367249851  R = 1.8879554139  mirror axis
+    sum 1/r = 19.9384600492  R = 1.9131084712  mirror axis
+    sum 1/r = 19.9460634525  R = 1.8943881502  mirror axis
+    sum 1/r = 19.9460750029  R = 1.8933675967  mirror axis
+    sum 1/r = 19.9474210468  R = 1.9094524806  mirror axis
+    sum 1/r = 20.0488102038  R = 1.4925299254  mirror axis
+    sum 1/r = 20.0532822986  R = 2.0291371053  mirror axis
+    sum 1/r = 20.1352614692  R = 2.0633295665  NO mirror axis
+    sum 1/r = 20.1412402100  R = 2.0621677143  mirror axis
+    sum 1/r = 20.1770248167  R = 2.0430971000  mirror axis
+    sum 1/r = 20.2196061769  R = 2.0888427938  NO mirror axis
+    sum 1/r = 20.4236891240  R = 2.0070100364  mirror axis
+    sum 1/r = 20.4304998102  R = 2.0597830136  mirror axis
+    sum 1/r = 20.4866850676  R = 2.1767483332  mirror axis
+    sum 1/r = 20.7501691984  R = 2.2095434126  mirror axis
+    sum 1/r = 20.8231809135  R = 2.1872233170  mirror axis
+    sum 1/r = 20.9309220146  R = 2.2299826579  NO mirror axis
+    sum 1/r = 21.5562257024  R = 2.3543193492  mirror axis
+    sum 1/r = 21.7295063201  R = 2.3692456036  mirror axis
+    sum 1/r = 21.7376874763  R = 2.2470612640  mirror axis
+    sum 1/r = 22.0675544200  R = 2.3756144157  mirror axis
+    sum 1/r = 23.1826398996  R = 2.5258090566  mirror axis
+    sum 1/r = 25.2027055065  R = 2.6802579179  mirror axis
+PASS: exactly 42 planar central configurations of 9 equal masses, 39 of them with a mirror axis
+exit 0, Mon Dec 28 11:21:00 FLEST 2026
