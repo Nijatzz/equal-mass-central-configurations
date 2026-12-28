@@ -1,0 +1,12 @@
+ok      unchanged: 0 of 427 pieces differ, 0 already in the counters
+ok      rounding margin of the sum left out: 404 of 427 pieces differ, 66 already in the counters
+ok      last margin of the sum left out: 404 of 427 pieces differ, 28 already in the counters
+ok      margin of the cuts left out: 134 of 427 pieces differ, 16 already in the counters
+ok      remainder 1% too small: 399 of 427 pieces differ, 84 already in the counters
+ok      arc of the circle: margin left out: 346 of 427 pieces differ, 86 already in the counters
+ok      first stage: margin of the force left out: 372 of 427 pieces differ, 84 already in the counters
+ok      first stage: margin of the centre of mass left out: 317 of 427 pieces differ, 81 already in the counters
+ok      rectangle: padding left out: 399 of 427 pieces differ, 90 already in the counters
+ok      remainder of the pair without the centre term: 399 of 427 pieces differ, 75 already in the counters
+ok      last pair forgotten in the magnitude: 400 of 427 pieces differ, 45 already in the counters
+PASS

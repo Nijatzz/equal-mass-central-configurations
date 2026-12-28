@@ -1,0 +1,1 @@
+n = 10: 312 pieces, 73753740 boxes, different: 0 [] (Java 1604 s)

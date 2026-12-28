@@ -1,0 +1,187 @@
+CELLS 645327 top nodes 980280 handover 0
+  [    60s] chunk 1/64: nodes 3.654e+08, stage B 3.2e+08, stack 657401, handover 84; 6.09e+06 nodes/s
+  [   120s] chunk 1/64: nodes 7.377e+08, stage B 6.523e+08, stack 383874, handover 258; 6.15e+06 nodes/s
+[   125s] chunk 1/64: nodes 774045517, stage B 684027929, handover 258, peak stack 1698452, 125.4s = 6.17e+06 nodes/s
+  [   180s] chunk 2/64: nodes 3.513e+08, stage B 3.251e+08, stack 908597, handover 321; 6.44e+06 nodes/s
+  [   240s] chunk 2/64: nodes 7.434e+08, stage B 6.699e+08, stack 489631, handover 355; 6.49e+06 nodes/s
+[   265s] chunk 2/64: nodes 904570596, stage B 810947127, handover 395, peak stack 1733711, 139.2s = 6.5e+06 nodes/s
+  [   300s] chunk 3/64: nodes 2.315e+08, stage B 2.014e+08, stack 645244, handover 0; 6.54e+06 nodes/s
+  [   360s] chunk 3/64: nodes 6.199e+08, stage B 5.404e+08, stack 278928, handover 151; 6.5e+06 nodes/s
+[   361s] chunk 3/64: nodes 627814671, stage B 547275873, handover 153, peak stack 2022959, 96.6s = 6.5e+06 nodes/s
+  [   420s] chunk 4/64: nodes 3.833e+08, stage B 3.392e+08, stack 604337, handover 3; 6.52e+06 nodes/s
+  [   480s] chunk 4/64: nodes 7.728e+08, stage B 6.843e+08, stack 395432, handover 133; 6.5e+06 nodes/s
+[   484s] chunk 4/64: nodes 798615517, stage B 707010367, handover 149, peak stack 1944099, 122.8s = 6.5e+06 nodes/s
+  [   540s] chunk 5/64: nodes 3.641e+08, stage B 3.206e+08, stack 545797, handover 0; 6.5e+06 nodes/s
+[   596s] chunk 5/64: nodes 725454796, stage B 642749441, handover 133, peak stack 1589799, 112.0s = 6.48e+06 nodes/s
+  [   600s] chunk 6/64: nodes 2.621e+07, stage B 2.213e+07, stack 1151882, handover 0; 6.68e+06 nodes/s
+  [   660s] chunk 6/64: nodes 4.152e+08, stage B 3.669e+08, stack 653439, handover 0; 6.49e+06 nodes/s
+[   710s] chunk 6/64: nodes 738732780, stage B 653024587, handover 106, peak stack 1809375, 113.8s = 6.49e+06 nodes/s
+  [   720s] chunk 7/64: nodes 6.605e+07, stage B 5.749e+07, stack 1096157, handover 0; 6.56e+06 nodes/s
+  [   780s] chunk 7/64: nodes 4.543e+08, stage B 3.987e+08, stack 657585, handover 44; 6.48e+06 nodes/s
+[   818s] chunk 7/64: nodes 697253993, stage B 612945355, handover 83, peak stack 2068606, 107.5s = 6.49e+06 nodes/s
+  [   840s] chunk 8/64: nodes 1.513e+08, stage B 1.301e+08, stack 785058, handover 0; 6.69e+06 nodes/s
+  [   900s] chunk 8/64: nodes 5.526e+08, stage B 4.882e+08, stack 409785, handover 130; 6.69e+06 nodes/s
+[   911s] chunk 8/64: nodes 627733948, stage B 554320394, handover 8893, peak stack 1642416, 93.7s = 6.7e+06 nodes/s
+  [   960s] chunk 9/64: nodes 3.308e+08, stage B 2.912e+08, stack 636908, handover 6; 6.77e+06 nodes/s
+  [  1020s] chunk 9/64: nodes 7.366e+08, stage B 6.5e+08, stack 324615, handover 125; 6.76e+06 nodes/s
+[  1033s] chunk 9/64: nodes 824151250, stage B 726103164, handover 141, peak stack 2113050, 121.7s = 6.77e+06 nodes/s
+  [  1080s] chunk 10/64: nodes 3.216e+08, stage B 2.809e+08, stack 563739, handover 64; 6.81e+06 nodes/s
+[  1129s] chunk 10/64: nodes 657237785, stage B 572340551, handover 134, peak stack 1864719, 96.2s = 6.83e+06 nodes/s
+  [  1140s] chunk 11/64: nodes 7.366e+07, stage B 6.669e+07, stack 1136195, handover 25; 6.72e+06 nodes/s
+  [  1200s] chunk 11/64: nodes 4.787e+08, stage B 4.26e+08, stack 610270, handover 121; 6.74e+06 nodes/s
+[  1254s] chunk 11/64: nodes 840434945, stage B 744837006, handover 273, peak stack 1922100, 124.3s = 6.76e+06 nodes/s
+  [  1260s] chunk 12/64: nodes 4.509e+07, stage B 3.978e+07, stack 1072349, handover 0; 6.76e+06 nodes/s
+  [  1320s] chunk 12/64: nodes 4.525e+08, stage B 3.986e+08, stack 378775, handover 7429; 6.78e+06 nodes/s
+[  1339s] chunk 12/64: nodes 576822962, stage B 509369886, handover 7429, peak stack 1771113, 85.1s = 6.78e+06 nodes/s
+  [  1380s] chunk 13/64: nodes 2.834e+08, stage B 2.458e+08, stack 565230, handover 0; 6.83e+06 nodes/s
+[  1430s] chunk 13/64: nodes 615709468, stage B 538868538, handover 14, peak stack 1984972, 90.6s = 6.79e+06 nodes/s
+  [  1440s] chunk 14/64: nodes 7.338e+07, stage B 6.541e+07, stack 1042941, handover 0; 6.76e+06 nodes/s
+  [  1500s] chunk 14/64: nodes 4.802e+08, stage B 4.248e+08, stack 543757, handover 824; 6.78e+06 nodes/s
+  [  1560s] chunk 14/64: nodes 8.85e+08, stage B 7.85e+08, stack 237053, handover 1019; 6.76e+06 nodes/s
+[  1561s] chunk 14/64: nodes 888211403, stage B 787859432, handover 1305, peak stack 2033384, 131.4s = 6.76e+06 nodes/s
+  [  1620s] chunk 15/64: nodes 4e+08, stage B 3.538e+08, stack 634532, handover 0; 6.73e+06 nodes/s
+  [  1681s] chunk 15/64: nodes 8.062e+08, stage B 7.119e+08, stack 250670, handover 123; 6.75e+06 nodes/s
+[  1681s] chunk 15/64: nodes 809517350, stage B 714908228, handover 137, peak stack 2256089, 120.0s = 6.74e+06 nodes/s
+  [  1741s] chunk 16/64: nodes 3.99e+08, stage B 3.568e+08, stack 799865, handover 0; 6.71e+06 nodes/s
+  [  1801s] chunk 16/64: nodes 7.998e+08, stage B 7.207e+08, stack 562579, handover 114; 6.69e+06 nodes/s
+[  1849s] chunk 16/64: nodes 1127077396, stage B 1010852689, handover 115, peak stack 1876197, 167.9s = 6.71e+06 nodes/s
+  [  1861s] chunk 17/64: nodes 7.967e+07, stage B 6.833e+07, stack 1097446, handover 0; 6.9e+06 nodes/s
+  [  1921s] chunk 17/64: nodes 4.868e+08, stage B 4.3e+08, stack 529122, handover 64; 6.8e+06 nodes/s
+[  1976s] chunk 17/64: nodes 864493105, stage B 766316023, handover 64, peak stack 1979274, 127.2s = 6.79e+06 nodes/s
+  [  1981s] chunk 18/64: nodes 2.988e+07, stage B 2.573e+07, stack 1334682, handover 0; 6.93e+06 nodes/s
+  [  2041s] chunk 18/64: nodes 4.372e+08, stage B 3.887e+08, stack 664240, handover 184; 6.8e+06 nodes/s
+  [  2101s] chunk 18/64: nodes 8.465e+08, stage B 7.492e+08, stack 334572, handover 231; 6.81e+06 nodes/s
+[  2107s] chunk 18/64: nodes 888337654, stage B 786326167, handover 257, peak stack 1970200, 130.6s = 6.8e+06 nodes/s
+  [  2161s] chunk 19/64: nodes 3.673e+08, stage B 3.219e+08, stack 672079, handover 548; 6.83e+06 nodes/s
+[  2210s] chunk 19/64: nodes 697262865, stage B 612387731, handover 784, peak stack 1915927, 102.6s = 6.8e+06 nodes/s
+  [  2221s] chunk 20/64: nodes 7.522e+07, stage B 6.642e+07, stack 1196696, handover 0; 6.75e+06 nodes/s
+  [  2281s] chunk 20/64: nodes 4.815e+08, stage B 4.234e+08, stack 504831, handover 37; 6.77e+06 nodes/s
+[  2330s] chunk 20/64: nodes 811005731, stage B 721473306, handover 67, peak stack 1962119, 120.6s = 6.73e+06 nodes/s
+  [  2341s] chunk 21/64: nodes 7.258e+07, stage B 6.275e+07, stack 1044722, handover 0; 6.88e+06 nodes/s
+  [  2401s] chunk 21/64: nodes 4.781e+08, stage B 4.228e+08, stack 530521, handover 0; 6.78e+06 nodes/s
+[  2433s] chunk 21/64: nodes 694494411, stage B 615690643, handover 8, peak stack 1844344, 102.6s = 6.77e+06 nodes/s
+  [  2461s] chunk 22/64: nodes 1.911e+08, stage B 1.684e+08, stack 719482, handover 0; 6.83e+06 nodes/s
+  [  2521s] chunk 22/64: nodes 6.04e+08, stage B 5.311e+08, stack 315799, handover 120; 6.86e+06 nodes/s
+[  2523s] chunk 22/64: nodes 620418865, stage B 545276728, handover 123, peak stack 1602208, 90.4s = 6.87e+06 nodes/s
+  [  2581s] chunk 23/64: nodes 3.982e+08, stage B 3.461e+08, stack 496387, handover 0; 6.91e+06 nodes/s
+[  2617s] chunk 23/64: nodes 650055988, stage B 565694666, handover 31, peak stack 1782851, 94.0s = 6.91e+06 nodes/s
+  [  2641s] chunk 24/64: nodes 1.625e+08, stage B 1.42e+08, stack 808372, handover 0; 6.89e+06 nodes/s
+  [  2701s] chunk 24/64: nodes 5.754e+08, stage B 5.057e+08, stack 334800, handover 43; 6.88e+06 nodes/s
+[  2709s] chunk 24/64: nodes 629078849, stage B 553893284, handover 56, peak stack 1749929, 91.5s = 6.87e+06 nodes/s
+  [  2761s] chunk 25/64: nodes 3.581e+08, stage B 3.151e+08, stack 541895, handover 93; 6.88e+06 nodes/s
+[  2801s] chunk 25/64: nodes 636790290, stage B 561100939, handover 115, peak stack 1897916, 92.6s = 6.88e+06 nodes/s
+  [  2821s] chunk 26/64: nodes 1.347e+08, stage B 1.173e+08, stack 711904, handover 0; 6.94e+06 nodes/s
+  [  2881s] chunk 26/64: nodes 5.492e+08, stage B 4.812e+08, stack 311380, handover 344; 6.91e+06 nodes/s
+[  2885s] chunk 26/64: nodes 579506414, stage B 508849846, handover 360, peak stack 1698442, 84.0s = 6.9e+06 nodes/s
+  [  2941s] chunk 27/64: nodes 3.856e+08, stage B 3.336e+08, stack 465041, handover 16; 6.96e+06 nodes/s
+[  2969s] chunk 27/64: nodes 579244766, stage B 502069017, handover 44, peak stack 1917067, 83.4s = 6.95e+06 nodes/s
+  [  3001s] chunk 28/64: nodes 2.223e+08, stage B 1.93e+08, stack 767289, handover 74; 6.93e+06 nodes/s
+  [  3061s] chunk 28/64: nodes 6.347e+08, stage B 5.562e+08, stack 596245, handover 75; 6.89e+06 nodes/s
+[  3078s] chunk 28/64: nodes 752925068, stage B 661482281, handover 243, peak stack 1847623, 109.4s = 6.88e+06 nodes/s
+  [  3121s] chunk 29/64: nodes 2.97e+08, stage B 2.573e+08, stack 587713, handover 29; 6.96e+06 nodes/s
+[  3168s] chunk 29/64: nodes 617813025, stage B 538955434, handover 65, peak stack 1888767, 89.3s = 6.92e+06 nodes/s
+  [  3181s] chunk 30/64: nodes 9.358e+07, stage B 8.029e+07, stack 951428, handover 0; 7e+06 nodes/s
+  [  3241s] chunk 30/64: nodes 5.015e+08, stage B 4.431e+08, stack 488649, handover 17; 6.83e+06 nodes/s
+[  3261s] chunk 30/64: nodes 638629309, stage B 562725480, handover 17, peak stack 1871921, 93.3s = 6.85e+06 nodes/s
+  [  3301s] chunk 31/64: nodes 2.789e+08, stage B 2.415e+08, stack 505828, handover 143; 6.95e+06 nodes/s
+[  3326s] chunk 31/64: nodes 450481049, stage B 391011586, handover 179, peak stack 1735963, 64.9s = 6.94e+06 nodes/s
+  [  3361s] chunk 32/64: nodes 2.464e+08, stage B 2.112e+08, stack 555476, handover 0; 7e+06 nodes/s
+[  3396s] chunk 32/64: nodes 488035448, stage B 422413796, handover 83, peak stack 1818157, 70.2s = 6.95e+06 nodes/s
+  [  3421s] chunk 33/64: nodes 1.707e+08, stage B 1.528e+08, stack 969741, handover 0; 6.84e+06 nodes/s
+  [  3481s] chunk 33/64: nodes 5.778e+08, stage B 5.159e+08, stack 532416, handover 2; 6.8e+06 nodes/s
+  [ 26026s] chunk 33/64: nodes 7.02e+08, stage B 6.242e+08, stack 556188, handover 537; 3.1e+04 nodes/s
+[ 26053s] chunk 33/64: nodes 853844993, stage B 758298073, handover 569, peak stack 1815786, 22656.8s = 3.77e+04 nodes/s
+  [ 26086s] chunk 34/64: nodes 2.26e+08, stage B 2.021e+08, stack 857758, handover 871; 6.75e+06 nodes/s
+  [ 26146s] chunk 34/64: nodes 6.357e+08, stage B 5.639e+08, stack 284755, handover 912; 6.8e+06 nodes/s
+[ 26150s] chunk 34/64: nodes 662242083, stage B 587397221, handover 926, peak stack 2053963, 97.5s = 6.8e+06 nodes/s
+  [ 26206s] chunk 35/64: nodes 3.861e+08, stage B 3.358e+08, stack 420341, handover 101; 6.89e+06 nodes/s
+[ 26235s] chunk 35/64: nodes 578944498, stage B 508106432, handover 194, peak stack 1827858, 84.5s = 6.85e+06 nodes/s
+  [ 26266s] chunk 36/64: nodes 2.176e+08, stage B 1.897e+08, stack 625562, handover 0; 6.9e+06 nodes/s
+  [ 26326s] chunk 36/64: nodes 6.247e+08, stage B 5.514e+08, stack 373653, handover 29; 6.82e+06 nodes/s
+[ 26337s] chunk 36/64: nodes 696819369, stage B 615985982, handover 72, peak stack 1723339, 102.2s = 6.81e+06 nodes/s
+  [ 26387s] chunk 37/64: nodes 3.392e+08, stage B 2.943e+08, stack 500443, handover 56; 6.88e+06 nodes/s
+exit 127 08:21
+  [    60s] chunk 37/64: nodes 4.102e+08, stage B 3.604e+08, stack 424662, handover 31; 6.84e+06 nodes/s
+[   103s] chunk 37/64: nodes 699684776, stage B 623353550, handover 112, peak stack 1740596, 103.0s = 6.8e+06 nodes/s
+  [   120s] chunk 38/64: nodes 1.145e+08, stage B 1.038e+08, stack 1191847, handover 0; 6.74e+06 nodes/s
+  [   180s] chunk 38/64: nodes 5.216e+08, stage B 4.67e+08, stack 591094, handover 0; 6.77e+06 nodes/s
+[   234s] chunk 38/64: nodes 888211578, stage B 793004413, handover 339, peak stack 1723982, 131.2s = 6.77e+06 nodes/s
+  [   240s] chunk 39/64: nodes 4.011e+07, stage B 3.504e+07, stack 1124299, handover 0; 6.86e+06 nodes/s
+  [   300s] chunk 39/64: nodes 4.472e+08, stage B 3.975e+08, stack 614433, handover 33; 6.79e+06 nodes/s
+  [   360s] chunk 39/64: nodes 8.546e+08, stage B 7.598e+08, stack 335092, handover 161; 6.79e+06 nodes/s
+[   369s] chunk 39/64: nodes 915053232, stage B 813677148, handover 175, peak stack 1903929, 134.8s = 6.79e+06 nodes/s
+  [   420s] chunk 40/64: nodes 3.489e+08, stage B 3.069e+08, stack 492881, handover 22; 6.83e+06 nodes/s
+[   468s] chunk 40/64: nodes 674840961, stage B 597644746, handover 403, peak stack 1705918, 99.4s = 6.79e+06 nodes/s
+  [   480s] chunk 41/64: nodes 8.1e+07, stage B 6.977e+07, stack 878114, handover 0; 6.94e+06 nodes/s
+  [   540s] chunk 41/64: nodes 4.899e+08, stage B 4.293e+08, stack 440118, handover 31; 6.84e+06 nodes/s
+[   560s] chunk 41/64: nodes 623107597, stage B 549242835, handover 111, peak stack 1722971, 91.5s = 6.81e+06 nodes/s
+  [   600s] chunk 42/64: nodes 2.76e+08, stage B 2.393e+08, stack 726033, handover 48; 6.87e+06 nodes/s
+[   648s] chunk 42/64: nodes 601605524, stage B 529467604, handover 135, peak stack 1844120, 88.3s = 6.82e+06 nodes/s
+  [   660s] chunk 43/64: nodes 8.258e+07, stage B 7.085e+07, stack 977578, handover 0; 6.95e+06 nodes/s
+  [   720s] chunk 43/64: nodes 4.826e+08, stage B 4.412e+08, stack 645291, handover 132; 6.71e+06 nodes/s
+[   769s] chunk 43/64: nodes 812669916, stage B 736705308, handover 241, peak stack 1833064, 120.8s = 6.73e+06 nodes/s
+  [   780s] chunk 44/64: nodes 7.576e+07, stage B 6.776e+07, stack 1221411, handover 0; 6.8e+06 nodes/s
+  [   840s] chunk 44/64: nodes 4.858e+08, stage B 4.28e+08, stack 556420, handover 0; 6.83e+06 nodes/s
+  [   900s] chunk 44/64: nodes 8.881e+08, stage B 7.969e+08, stack 301640, handover 253; 6.77e+06 nodes/s
+[   925s] chunk 44/64: nodes 1049994723, stage B 945328125, handover 395, peak stack 2060928, 155.4s = 6.76e+06 nodes/s
+  [   960s] chunk 45/64: nodes 2.459e+08, stage B 2.145e+08, stack 733950, handover 35; 6.88e+06 nodes/s
+  [  1020s] chunk 45/64: nodes 6.561e+08, stage B 5.755e+08, stack 228431, handover 103; 6.85e+06 nodes/s
+[  1021s] chunk 45/64: nodes 658484121, stage B 577672662, handover 103, peak stack 1909619, 96.1s = 6.85e+06 nodes/s
+  [  1080s] chunk 46/64: nodes 4.11e+08, stage B 3.569e+08, stack 445939, handover 13; 6.9e+06 nodes/s
+[  1097s] chunk 46/64: nodes 523983619, stage B 455031270, handover 27, peak stack 1709919, 76.0s = 6.9e+06 nodes/s
+  [  1140s] chunk 47/64: nodes 2.994e+08, stage B 2.617e+08, stack 592227, handover 13; 6.86e+06 nodes/s
+[  1195s] chunk 47/64: nodes 667681659, stage B 589049996, handover 61, peak stack 1865670, 97.9s = 6.82e+06 nodes/s
+  [  1200s] chunk 48/64: nodes 3.933e+07, stage B 3.365e+07, stack 1125938, handover 0; 6.96e+06 nodes/s
+  [  1260s] chunk 48/64: nodes 4.509e+08, stage B 3.937e+08, stack 453644, handover 0; 6.87e+06 nodes/s
+[  1286s] chunk 48/64: nodes 626531459, stage B 549618832, handover 33, peak stack 1917504, 91.5s = 6.85e+06 nodes/s
+  [  1320s] chunk 49/64: nodes 2.351e+08, stage B 2.043e+08, stack 692162, handover 47; 6.89e+06 nodes/s
+  [  1380s] chunk 49/64: nodes 6.433e+08, stage B 5.663e+08, stack 381445, handover 47; 6.83e+06 nodes/s
+[  1399s] chunk 49/64: nodes 768090754, stage B 677731206, handover 65, peak stack 1718627, 112.6s = 6.82e+06 nodes/s
+  [  1440s] chunk 50/64: nodes 2.862e+08, stage B 2.479e+08, stack 652771, handover 0; 6.89e+06 nodes/s
+[  1497s] chunk 50/64: nodes 671191629, stage B 585774782, handover 64, peak stack 1686902, 97.9s = 6.86e+06 nodes/s
+  [  1500s] chunk 51/64: nodes 2.49e+07, stage B 2.14e+07, stack 1260045, handover 0; 6.93e+06 nodes/s
+  [  1560s] chunk 51/64: nodes 4.333e+08, stage B 3.818e+08, stack 500176, handover 2973; 6.81e+06 nodes/s
+[  1593s] chunk 51/64: nodes 657442469, stage B 578648891, handover 3095, peak stack 1881804, 96.4s = 6.82e+06 nodes/s
+  [  1620s] chunk 52/64: nodes 1.84e+08, stage B 1.658e+08, stack 965228, handover 0; 6.77e+06 nodes/s
+  [  1680s] chunk 52/64: nodes 5.898e+08, stage B 5.301e+08, stack 540643, handover 15; 6.76e+06 nodes/s
+  [  1741s] chunk 52/64: nodes 9.901e+08, stage B 8.979e+08, stack 496944, handover 412; 6.72e+06 nodes/s
+[  1783s] chunk 52/64: nodes 1275551344, stage B 1155206179, handover 572, peak stack 1925259, 189.7s = 6.72e+06 nodes/s
+  [  1801s] chunk 53/64: nodes 1.214e+08, stage B 1.046e+08, stack 937257, handover 0; 6.93e+06 nodes/s
+  [  1861s] chunk 53/64: nodes 5.324e+08, stage B 4.649e+08, stack 456614, handover 62; 6.87e+06 nodes/s
+[  1883s] chunk 53/64: nodes 686271882, stage B 601036284, handover 163, peak stack 1974039, 100.1s = 6.85e+06 nodes/s
+  [  1921s] chunk 54/64: nodes 2.572e+08, stage B 2.246e+08, stack 628434, handover 0; 6.88e+06 nodes/s
+[  1973s] chunk 54/64: nodes 614213439, stage B 538994019, handover 63, peak stack 1675384, 89.6s = 6.85e+06 nodes/s
+  [  1981s] chunk 55/64: nodes 5.347e+07, stage B 4.646e+07, stack 1104505, handover 0; 6.9e+06 nodes/s
+  [  2041s] chunk 55/64: nodes 4.656e+08, stage B 4.062e+08, stack 398172, handover 376; 6.87e+06 nodes/s
+  [  2101s] chunk 55/64: nodes 8.653e+08, stage B 7.739e+08, stack 423629, handover 5093; 6.77e+06 nodes/s
+[  2130s] chunk 55/64: nodes 1057640351, stage B 953531551, handover 5106, peak stack 1975720, 156.8s = 6.74e+06 nodes/s
+  [  2161s] chunk 56/64: nodes 2.139e+08, stage B 1.847e+08, stack 629262, handover 0; 6.92e+06 nodes/s
+  [  2221s] chunk 56/64: nodes 6.218e+08, stage B 5.477e+08, stack 434006, handover 84; 6.84e+06 nodes/s
+[  2267s] chunk 56/64: nodes 932499874, stage B 825753846, handover 117, peak stack 1965574, 136.8s = 6.82e+06 nodes/s
+  [  2281s] chunk 57/64: nodes 9.491e+07, stage B 8.65e+07, stack 1322082, handover 413; 6.72e+06 nodes/s
+  [  2341s] chunk 57/64: nodes 5.046e+08, stage B 4.475e+08, stack 576291, handover 537; 6.81e+06 nodes/s
+[  2397s] chunk 57/64: nodes 890977571, stage B 789246253, handover 780, peak stack 1875625, 130.9s = 6.81e+06 nodes/s
+  [  2401s] chunk 58/64: nodes 2.15e+07, stage B 1.944e+07, stack 1645656, handover 0; 6.72e+06 nodes/s
+  [  2461s] chunk 58/64: nodes 4.231e+08, stage B 3.891e+08, stack 807813, handover 1678; 6.69e+06 nodes/s
+  [  2521s] chunk 58/64: nodes 8.307e+08, stage B 7.522e+08, stack 835403, handover 1748; 6.74e+06 nodes/s
+[  2561s] chunk 58/64: nodes 1103967348, stage B 1000266463, handover 1822, peak stack 2120999, 163.9s = 6.74e+06 nodes/s
+  [  2581s] chunk 59/64: nodes 1.329e+08, stage B 1.158e+08, stack 842420, handover 0; 6.88e+06 nodes/s
+  [  2641s] chunk 59/64: nodes 5.416e+08, stage B 4.771e+08, stack 560174, handover 85; 6.83e+06 nodes/s
+[  2670s] chunk 59/64: nodes 740610330, stage B 654621724, handover 144, peak stack 1732011, 108.8s = 6.81e+06 nodes/s
+  [  2701s] chunk 60/64: nodes 2.087e+08, stage B 1.834e+08, stack 680270, handover 0; 6.84e+06 nodes/s
+  [  2761s] chunk 60/64: nodes 6.132e+08, stage B 5.471e+08, stack 522141, handover 1335; 6.77e+06 nodes/s
+[  2819s] chunk 60/64: nodes 1000472580, stage B 891607951, handover 1453, peak stack 1852995, 148.4s = 6.74e+06 nodes/s
+  [  2821s] chunk 61/64: nodes 1.442e+07, stage B 1.257e+07, stack 1410913, handover 0; 6.8e+06 nodes/s
+  [  2881s] chunk 61/64: nodes 4.218e+08, stage B 3.746e+08, stack 651568, handover 0; 6.79e+06 nodes/s
+  [  2941s] chunk 61/64: nodes 8.213e+08, stage B 7.414e+08, stack 396817, handover 47; 6.72e+06 nodes/s
+[  2965s] chunk 61/64: nodes 985810076, stage B 887160631, handover 56, peak stack 1799089, 146.4s = 6.73e+06 nodes/s
+  [  3001s] chunk 62/64: nodes 2.43e+08, stage B 2.155e+08, stack 769028, handover 0; 6.8e+06 nodes/s
+  [  3061s] chunk 62/64: nodes 6.451e+08, stage B 5.729e+08, stack 530696, handover 82; 6.74e+06 nodes/s
+[  3093s] chunk 62/64: nodes 867132915, stage B 767945439, handover 141, peak stack 1839734, 128.2s = 6.76e+06 nodes/s
+  [  3121s] chunk 63/64: nodes 1.898e+08, stage B 1.634e+08, stack 826675, handover 0; 6.9e+06 nodes/s
+  [  3181s] chunk 63/64: nodes 5.979e+08, stage B 5.24e+08, stack 426428, handover 229; 6.83e+06 nodes/s
+[  3191s] chunk 63/64: nodes 665079627, stage B 583101010, handover 229, peak stack 1766872, 97.4s = 6.83e+06 nodes/s
+  [  3241s] chunk 64/64: nodes 3.421e+08, stage B 3.002e+08, stack 623089, handover 17; 6.83e+06 nodes/s
+[  3285s] chunk 64/64: nodes 642766869, stage B 561507218, handover 75, peak stack 1617693, 93.8s = 6.85e+06 nodes/s
+DONE n=10 cells=645327 nodes=47925376380 handover=40055 largest cell=344540280 3288s
+exit 0 10:15

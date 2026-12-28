@@ -1,0 +1,62 @@
+  0 on the axis, 5 mirror pairs: 16375811 boxes, 650 solution cubes
+  2 on the axis, 4 mirror pairs: 23839733 boxes, 186 solution cubes
+  4 on the axis, 3 mirror pairs: 11118463 boxes, 44 solution cubes
+  6 on the axis, 2 mirror pairs: 3425321 boxes, 7 solution cubes
+  8 on the axis, 1 mirror pairs: 643535 boxes, 2 solution cubes
+  10 on the axis, 0 mirror pairs: 183899 boxes, 1 solution cubes
+    sum 1/r = 23.7313431413  R = 1.7977258853  mirror axis
+    sum 1/r = 23.7314064721  R = 1.7732565720  mirror axis
+    sum 1/r = 23.7483803650  R = 1.8478461022  mirror axis
+    sum 1/r = 23.7484256554  R = 1.8546053988  mirror axis
+    sum 1/r = 23.7549492833  R = 1.8271994320  mirror axis
+    sum 1/r = 23.8262991417  R = 1.9157147159  mirror axis
+    sum 1/r = 23.8479954363  R = 1.8802253082  mirror axis
+    sum 1/r = 23.8750341067  R = 1.7791407956  mirror axis
+    sum 1/r = 23.8810519588  R = 1.9354124993  mirror axis
+    sum 1/r = 23.8899609936  R = 1.7151870673  mirror axis
+    sum 1/r = 23.8903061573  R = 1.6292570276  mirror axis
+    sum 1/r = 23.8912531584  R = 1.8749520367  mirror axis
+    sum 1/r = 23.9007626084  R = 1.8606431821  mirror axis
+    sum 1/r = 23.9389096494  R = 1.9988820205  mirror axis
+    sum 1/r = 23.9716988167  R = 1.9214242751  mirror axis
+    sum 1/r = 23.9753724428  R = 1.9893119012  mirror axis
+    sum 1/r = 23.9881314504  R = 1.9990827757  mirror axis
+    sum 1/r = 23.9952459065  R = 1.9910658600  mirror axis
+    sum 1/r = 24.0286035208  R = 2.0323442995  mirror axis
+    sum 1/r = 24.1117445724  R = 2.0329932217  mirror axis
+    sum 1/r = 24.1137086967  R = 2.0626598184  mirror axis
+    sum 1/r = 24.2270903755  R = 1.9877588802  mirror axis
+    sum 1/r = 24.2292715301  R = 2.0603015826  mirror axis
+    sum 1/r = 24.2326769941  R = 2.0174244696  mirror axis
+    sum 1/r = 24.2610337555  R = 2.0007936257  mirror axis
+    sum 1/r = 24.2759411050  R = 2.0347279508  mirror axis
+    sum 1/r = 24.2814091675  R = 1.9904286991  mirror axis
+    sum 1/r = 24.2832498378  R = 1.9729420484  mirror axis
+    sum 1/r = 24.3019401184  R = 2.1413122544  mirror axis
+    sum 1/r = 24.3988678966  R = 2.0217103319  mirror axis
+    sum 1/r = 24.3995782771  R = 2.0432590427  mirror axis
+    sum 1/r = 24.3997298652  R = 2.1255975273  mirror axis
+    sum 1/r = 24.4968012501  R = 2.2190320095  mirror axis
+    sum 1/r = 24.5163217699  R = 2.1690599590  mirror axis
+    sum 1/r = 24.5621032636  R = 2.1261222890  mirror axis
+    sum 1/r = 24.6173839149  R = 1.5889522970  mirror axis
+    sum 1/r = 24.6173839377  R = 1.5930283085  mirror axis
+    sum 1/r = 24.6173843312  R = 1.5689928085  mirror axis
+    sum 1/r = 24.6254546300  R = 2.2270938860  mirror axis
+    sum 1/r = 24.8572601480  R = 2.2183359633  mirror axis
+    sum 1/r = 24.9513516178  R = 2.2901456913  mirror axis
+    sum 1/r = 24.9981522441  R = 2.2730611036  mirror axis
+    sum 1/r = 25.1339891563  R = 2.2492179422  mirror axis
+    sum 1/r = 25.2337187985  R = 2.2938148083  mirror axis
+    sum 1/r = 25.4913695240  R = 2.4026715580  mirror axis
+    sum 1/r = 25.6197814920  R = 2.3506976412  mirror axis
+    sum 1/r = 25.8061139344  R = 2.4284445544  mirror axis
+    sum 1/r = 25.8272402166  R = 2.4082630476  mirror axis
+    sum 1/r = 26.8424687420  R = 2.4546990272  mirror axis
+    sum 1/r = 26.8433284039  R = 2.4173660670  mirror axis
+    sum 1/r = 26.8521845131  R = 2.5666947647  mirror axis
+    sum 1/r = 27.0505551754  R = 2.5784974737  mirror axis
+    sum 1/r = 27.3836949412  R = 2.5844978460  mirror axis
+    sum 1/r = 28.7946601974  R = 2.7257388901  mirror axis
+    sum 1/r = 31.1277890169  R = 2.8708250815  mirror axis
+PROVED: exactly 55 planar central configurations of 10 equal masses have a mirror axis

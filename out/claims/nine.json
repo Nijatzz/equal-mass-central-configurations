@@ -1,0 +1,1 @@
+{"n": 9, "claim": "full", "runs": ["out/gpu/runs/n9_kernel2/full9c", "out/gpu/runs/n9_kernel2/full9d"], "cells": 250000, "size": 20000, "classes": 42, "with_mirror_axis": 39}

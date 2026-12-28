@@ -1,0 +1,30 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+20:37:56 360261 pieces, 1074199 boxes above them, Rlo 1.4452387 Rhi 2.8708282 M 0.1323254
+20:37:57 ledgers/n10.ledger: 85782 pieces
+20:37:57 274479 of 360261 pieces to do
+20:37:57 card ready, 0.99 GB, GPU source 6ecf3a57cb7849b9
+20:38:58 14115 of 274479 pieces, 187M boxes in finished pieces, stack 382927, 60 s
+20:39:58 26634 of 274479 pieces, 448M boxes in finished pieces, stack 85396, 121 s
+20:40:58 40674 of 274479 pieces, 734M boxes in finished pieces, stack 237414, 181 s
+WARNING: Using incubator modules: jdk.incubator.vector
+13:08:33 360261 pieces, 1074199 boxes above them, Rlo 1.4452387 Rhi 2.8708282 M 0.1323254
+13:08:34 ledgers/n10.ledger: 135619 pieces
+13:08:34 224642 of 360261 pieces to do
+13:08:35 card ready, 0.98 GB, GPU source 6ecf3a57cb7849b9
+13:09:35 17300 of 224642 pieces, 226M boxes in finished pieces, stack 147629, 60 s
+13:10:35 27238 of 224642 pieces, 411M boxes in finished pieces, stack 236129, 120 s
+13:11:35 37148 of 224642 pieces, 709M boxes in finished pieces, stack 269414, 180 s
+13:12:36 56628 of 224642 pieces, 1020M boxes in finished pieces, stack 184497, 241 s
+13:13:36 70105 of 224642 pieces, 1228M boxes in finished pieces, stack 85705, 301 s
+13:14:36 83784 of 224642 pieces, 1529M boxes in finished pieces, stack 106551, 361 s
+13:15:36 98218 of 224642 pieces, 1801M boxes in finished pieces, stack 156848, 421 s
+13:16:36 110038 of 224642 pieces, 2018M boxes in finished pieces, stack 236577, 481 s
+13:17:36 124728 of 224642 pieces, 2328M boxes in finished pieces, stack 213779, 541 s
+13:18:36 138801 of 224642 pieces, 2597M boxes in finished pieces, stack 215787, 601 s
+13:19:36 153812 of 224642 pieces, 2816M boxes in finished pieces, stack 131156, 661 s
+13:20:36 167521 of 224642 pieces, 3100M boxes in finished pieces, stack 148740, 721 s
+13:21:36 181563 of 224642 pieces, 3376M boxes in finished pieces, stack 110725, 781 s
+13:22:37 193828 of 224642 pieces, 3625M boxes in finished pieces, stack 165797, 842 s
+13:23:37 204683 of 224642 pieces, 3827M boxes in finished pieces, stack 141481, 902 s
+13:24:37 218604 of 224642 pieces, 4169M boxes in finished pieces, stack 140549, 962 s
+13:25:06 224642 pieces, 4328896762 boxes; 991.0 s for the search, 1015.1 s altogether; processor time of this Python program 49 s

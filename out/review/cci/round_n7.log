@@ -1,0 +1,11 @@
+n=7: 22369 rounds of 8 boxes, 5 boxes with an empty rectangle skipped
+  circle: share of 2^-21 used             5,399,914 cases, largest 0.04838, allowed 1.000
+  cuts: stick out by                      2,550,793 cases, largest 0.000, allowed 0.000
+  first stage: solution box lost            525,342 cases, largest 0.000, allowed 0.000
+  first stage: sticks out by                525,342 cases, largest 0.000, allowed 0.000
+  node force * r_n^2: units of u         94,075,912 cases, largest 6.330, allowed 128.0
+  node position: units of u              94,075,912 cases, largest 8.674, allowed 403.0
+  piece in use: w^2/r_n^2 - 1 in u      230,903,668 cases, largest -53.62, allowed 16.00
+  sum: units of u*mag                       619,759 cases, largest 3.170, allowed 128.0
+  test: share of the margin                 619,759 cases, largest 0.004089, allowed 1.000
+all right

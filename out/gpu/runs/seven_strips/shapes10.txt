@@ -1,0 +1,1 @@
+n=10, 7 strips: 67 shapes, 55 with a mirror axis; same as the list of 67: True

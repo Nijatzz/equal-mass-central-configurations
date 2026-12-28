@@ -1,0 +1,33 @@
+ok      unchanged (points): nothing wrong reported
+ok      unchanged (keep): nothing wrong reported
+ok      no remainder on the edges (points): found by remainder
+ok      remainder 15% too small (points): found by remainder
+ok      circle left out (points): found by pairs, test
+ok      crossing with the circle 1% off (points): found by pairs, test
+ok      wrong weight of an inner node (points): found by pairs
+ok      wrong position of an inner node (points): found by pairs
+ok      body terms 2% too small (points): found by test
+ok      cuts 10% too deep (points): found by cuts
+ok      force: wrong place of the maximum (points): found by forces
+ok      force: case x < 0 wrong (points): found by forces
+ok      radius 1% too small (keep): found by cuts, first, search, test
+ok      order in the strips reversed (keep): found by cuts, first, search, test
+ok      reflection rule too strong (keep): found by cuts, first, search, test
+ok      centre of mass 0.001 off (keep): found by cuts, first, search, test
+ok      forces 0.1% too small (keep): found by cuts, first, search, test
+ok      finishing: a wrong derivative (keep): found by search, undecided
+ok      end: sign in the quadratic form (keep): found by search
+ok      end: quadratic form five times too small (keep): found by search, undecided
+ok      end: cut with the original box 2% too deep (points): found by end:, end:
+ok      end: sign in the quadratic form (points): found by end:, end:
+ok      end: third order remainder left out (points): found by end:, end:
+ok      end: second order terms pair by pair 20% too small (points): found by end:, end:
+ok      end: Newton step without its rounding margin and error of the inverse (keep): found by search
+ok      halving loses a little (keep): found by search
+ok      new: remainder taken from another kind of pair (points): found by remainder
+ok      new: near pairs treated as far ones (points): found by pairs
+ok      new: maximum rounded to 16 bits (points): found by pairs
+ok      new: small boxes of a piece forgotten (keep): found by search
+ok      new: a box counted as finished when its place is given away (keep): found by search
+ok      new: narrowing of the first stage 0.01 too deep (keep): found by cuts, first, search, test
+ok      new: sums of a pair stored for the wrong box (points): found by cuts, pairs, test

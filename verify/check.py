@@ -10,6 +10,10 @@ part of it, and then identifies the solutions in 50-digit arithmetic: existence,
 rotation, reflection, scaling and relabelling, and which have a mirror axis.
 
 A claim with a "ledger" passes after REPLAY_SECONDS of recomputing (60 by default); a final one needs REPLAY_SECONDS=1e9.
+If the first line of the ledger starts with "H n=", it comes from verify/Cci.java. That is a second kernel, much faster (single
+precision, eight boxes at a time, a stronger test; proofs in notes/cci_proof.md), made for n <= 10. Then PASS and exit 0 need
+REPLAY_SECONDS=1e9; with less time the best result is exit 2, "nothing wrong found, but not everything was computed again".
+With 1e9 the ledger may be unfinished: the missing pieces are computed first, and <ledger>.complete is the finished ledger.
 
 A full claim can also rest on two complete searches made on the GPU by src/gpu2/gpu.py:
   {"n": 9, "claim": "full", "runs": [run1, run2], "cells": 250000, "size": 20000, "classes": 42, "with_mirror_axis": 39}
@@ -269,6 +273,92 @@ def full(path, n, replay):
     return out
 
 
+# ---------- a search made by verify/Cci.java
+def vector_kernel(t):
+    """Compile Cci.java into the folder t. Returns a function that runs one of its commands."""
+    env = {k: v for k, v in os.environ.items() if "JAVA" not in k.upper() or k.upper() == "JAVA_HOME"}  # JAVA_TOOL_OPTIONS could change the kernel's settings
+    # -cp: nothing from CLASSPATH or the current folder may take part
+    p = subprocess.run(["javac", "-nowarn", "-cp", t, "-d", t, "--add-modules", "jdk.incubator.vector", "--add-exports", "java.base/jdk.internal.vm.annotation=ALL-UNNAMED", str(ROOT / "verify" / "Cci.java")], capture_output=True, text=True, env=env)
+    need(p.returncode == 0, f"Cci.java does not compile: {p.stderr[-800:]}")
+
+    def run(*args):
+        with open(Path(t, "errors"), "w+") as err:
+            p = subprocess.Popen(["java", "-cp", t, "--add-modules", "jdk.incubator.vector", f"-Xbootclasspath/a:{t}", "-Djdk.incubator.vector.VECTOR_ACCESS_OOB_CHECK=0", "Cci", *map(str, args)], stdout=subprocess.PIPE, stderr=err, text=True, env=env)
+            out = []
+            for s in p.stdout:
+                out.append(s.rstrip("\n"))
+                if args[0] == "run" and len(out) % 30 == 2:  # it reports once a minute
+                    print("  " + out[-1], flush=True)
+            if p.wait():
+                err.seek(0)
+                raise Fail(f"Cci {args[0]} crashed: {' '.join(out[-3:])[-800:]} {err.read()[-800:]}")
+        return out
+    return run
+
+
+def pieces(path, n, replay):
+    """The top of the tree is searched again here; its open boxes are the pieces, and the ledger must hold one line for each of them.
+    Then pieces drawn at random are computed again for REPLAY_SECONDS, with 1e9 all of them, and must give the same line.
+    Returns the configurations, whether every piece was computed in this run, and a remark."""
+    text = Path(path).read_text()
+    need(text.endswith(" .\n") and text.startswith(f"H n={n} "), f"{path}: unfinished, or for a different problem")
+    head, *lines = text.splitlines()
+    depth = head.split()[2]
+    with tempfile.TemporaryDirectory() as t:
+        cci = vector_kernel(t)
+        own, *top = cci("pieces", n, depth)  # own: the first line of a ledger with the settings that were audited, and the depth of this one
+        need(own.split()[:-1] == head.split()[:-1], f"the ledger has other settings: {head[:300]}")  # the last word is the hash of the class files; another compiler gives another one
+        value = lambda k: [Fraction(s.split()[1]) for s in top if s.startswith(k + " ")]
+        (lo,), (hi,), (m,), z, cut = map(value, ("Rlo", "Rhi", "M", "z", "cut"))
+        need(0 < lo and 8 * n * lo ** 6 < (n - 1) ** 3, "lower bound on R is not proved")
+        need(len(z) == n and all(z[i] > z[i + 1] for i in range(n - 1)) and all(z[i] == -z[n - 1 - i] for i in range(n)), "bad comparison vector")
+        need(all(sum(z[:k]) > sum(1 / (s - t) ** 2 for s in z[:k] for t in z[k:]) for k in range(1, n)) and z[0] <= hi <= Fraction(16, 5), "upper bound on R is not proved, or too large for the rounding analysis")
+        need(0 < m and m * sum(z[:n // 2]) < 1, "the minimum distance is not proved")
+        need(cut[0] == -hi and cut[-1] == hi and all(a < b for a, b in zip(cut, cut[1:])), "the strips do not cover the disc")
+        crc, above = [s.split()[2] for s in top if s.startswith("p ")], sum(int(s.split()[1]) for s in top if s.startswith("above "))
+        line, size, sols = {}, {}, []
+
+        def take(rows):
+            for s in rows:
+                g = re.fullmatch(r"P (\d+) ([0-9a-f]{8}) (\d+) \d+ \d+ \d+((?: \|(?: -?[\d.]+(?:E-?\d+)?){%d})*) \." % (2 * n - 1), s)
+                need(g, f"{path}: malformed or undecided line: {s[:120]}")
+                i = int(g[1])
+                need(i < len(crc) and i not in line and g[2] == crc[i], f"{path}: piece {i} is unknown, there twice, or another box")
+                line[i], size[i] = s, int(g[3])
+                sols.extend([D(float(x)) for x in part.split()] for part in g[4].split("|")[1:])
+
+        def compute(todo, f):
+            """Cci is given the lines of all other pieces, computes those in todo in a random order and appends their lines to the file f."""
+            kept = [s for i, s in line.items() if i not in todo]
+            Path(f).write_bytes(("\n".join([own] + kept) + "\n").encode())
+            cci("run", n, depth, f"threads={THREADS}", f"seconds={replay}", f"file={f}")
+            return Path(f).read_text().splitlines()[1 + len(kept):]
+
+        take(lines)
+        missing = set(range(len(crc))) - set(line)
+        if missing:
+            need(replay >= 1e9, f"search not finished: {len(missing)} of {len(crc)} pieces are missing")
+            print(f"  {len(missing):,} of the {len(crc):,} pieces are missing and are computed first", flush=True)
+            take(compute(missing, path + ".complete"))
+        need(len(line) == len(crc), "pieces were left out")
+        print(f"  {len(crc):,} pieces, {above + sum(size.values()):,} boxes with those above the pieces, {len(sols)} solution cubes", flush=True)
+        again = set(line) - missing
+        if replay < 1e9:  # a random half of the pieces of at most a million boxes, as many of them as the time allows
+            again = [i for i in line if size[i] <= 10 ** 6]
+            again = set(random.SystemRandom().sample(again, (len(again) + 1) // 2))
+        done = len(missing)
+        for s in compute(again, Path(t, "again")):
+            i = int(s.split()[1])
+            need(i in again and line[i] == s, f"piece {i} computed again gives another line: {s[:200]}")
+            again.remove(i)
+            done += 1
+        need(replay < 1e9 or done == len(line), "pieces were left out")
+        remark = f"{'only ' if done < len(line) else ''}{done:,} of the {len(line):,} pieces were computed again"
+    out = classify([(n, -1, u) for u in sols])
+    need(sum(c[1] for c in out) == SYMMETRIC[n], f"--symmetric {n} proves {SYMMETRIC[n]} configurations with a mirror axis, this search found {sum(c[1] for c in out)}")
+    return out, done == len(line), remark
+
+
 # ---------- a search made on the GPU
 def fast_kernel(n, t, folder, opts=()):
     """Compile the single-precision kernel into the folder t. Returns a function that runs one of its commands."""
@@ -399,6 +489,9 @@ def main():
         run1, run2 = (str(ROOT / r) for r in c["runs"])
         out, complete, remark = fast(n, int(c["cells"]), run1, run2, float(c["size"]), float(os.environ.get("REPLAY_SECONDS", 60)))
         print("  " + remark)
+    elif claim == "full" and open(ROOT / c["ledger"]).read(4) == "H n=":
+        out, complete, remark = pieces(str(ROOT / c["ledger"]), n, float(os.environ.get("REPLAY_SECONDS", 60)))
+        print("  " + remark)
     else:
         out = symmetric(n) if claim == "symmetric" else full(str(ROOT / c["ledger"]), n, float(os.environ.get("REPLAY_SECONDS", 60)))
     show(out)
@@ -462,6 +555,38 @@ def fast_test(t, sols):
             raise Fail(f"a search with a {name} was accepted")
 
 
+def pieces_test(t):
+    """Complete searches with Cci.java for n = 3..6, a half-finished ledger, then nine kinds of damage to the ledger for n = 5."""
+    cci = vector_kernel(t)
+    for n in range(3, 7):
+        f = Path(t, f"p{n}")
+        cci("run", n, f"depth={max(1, n - 2)}", f"threads={THREADS}", f"file={f}")
+        out, complete, remark = pieces(str(f), n, 1e9)
+        need(complete and [len(out), sum(c[1] for c in out)] == [KNOWN[n]] * 2, f"Cci n={n}: wrong count {len(out)}")
+        need(not pieces(str(f), n, 0)[1], "a check that computed nothing again counts as complete")
+        print(f"Cci n={n}: {len(out)} ok, {remark}")
+    good = Path(t, "p5").read_text()
+    row = good.splitlines()
+    k, e = (next(i for i, s in enumerate(row) if i and ("|" in s) == want) for want in (True, False))
+    change = lambda i, *s: "\n".join([*row[:i], *s, *row[i + 1:]]) + "\n"
+    Path(t, "half").write_text("\n".join(row[:1] + row[1::2]) + "\n")
+    out, complete, remark = pieces(str(Path(t, "half")), 5, 1e9)
+    need(complete and len(out) == KNOWN[5] and sorted(Path(t, "half.complete").read_text().splitlines()) == sorted(row), "an unfinished ledger was not finished correctly")
+    print(f"unfinished ledger: {len(out)} ok, {remark}")
+    for name, text, why in (("missing piece", change(e), "search not finished"), ("piece that is there twice", change(e, row[e], row[e]), "there twice"), ("line that is cut off", change(e, row[e][:-3]), "malformed or undecided"),
+                            ("unfinished last line", good[:-4], "unfinished"), ("undecided box", change(k, row[k].replace(" |", " UNDECIDED", 1)), "malformed or undecided"),
+                            ("changed box count", change(e, re.sub(r"^(P \d+ \S+ )(\d+)", lambda g: g[1] + str(int(g[2]) + 1), row[e])), "gives another line"), ("dropped solution", change(k, re.sub(r" \|[^|]*? \.$", " .", row[k])), "gives another line"),
+                            ("box of another piece", change(e, re.sub(r"[0-9a-f]{8}", "0123abcd", row[e], count=1)), "another box"), ("different setting", good.replace("small=0.03", "small=0.02", 1), "other settings")):
+        Path(t, "bad").write_text(text)
+        try:
+            pieces(str(Path(t, "bad")), 5, 5 if name == "missing piece" else 1e9)
+        except Fail as x:
+            need(why in str(x), f"{name}: rejected for another reason: {x}")
+            print(f"rejected ({name}): {str(x)[:90]}")
+        else:
+            raise Fail(f"a ledger with a {name} was accepted")
+
+
 def self_test():
     for n in range(3, 8):
         out = symmetric(n, True)
@@ -492,6 +617,7 @@ def self_test():
         u = read_ledger(os.path.join(t, "5"))[4][0]
         need(krawczyk(u, *chart(5, -1), D("1e-6")) and not krawczyk([x + D("3e-6") for x in u], *chart(5, -1), D("1e-6")), "Lemma 7 does not separate a zero from a non-zero")
         fast_test(t, read_ledger(os.path.join(t, "6"))[4])
+        pieces_test(t)
     print("SELF-TEST OK")
 
 

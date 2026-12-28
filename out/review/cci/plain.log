@@ -1,0 +1,4 @@
+H n=10 depth=12 strips=5 maxit=10 stop=1.0 stopg=0.3 stopr=0.2 first=0 left=3 kappa=0.03 reg=1.0E-5 cap=1.0E-6 flat=0.5 vol=0.4 sco=0.1 pow=0.3 rel=0.25 cut=0.49 small=0.03 program=e4f063c82a534561a9f | 202643 pieces in the ledger
+boxes of the pieces written in 46 s
+no vector instructions: 133 pieces, 0 with a solution, 12061 boxes, 136 s, same lines
+array checks on: 332 pieces, 3 with a solution, 1239342 boxes, 200 s, same lines
